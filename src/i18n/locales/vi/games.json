@@ -1,0 +1,181 @@
+{
+  "shell": {
+    "exit": "Thoát trò chơi",
+    "question": "Câu {{current}}/{{total}}",
+    "questionLabel": "Câu hỏi",
+    "streak": "Chuỗi đúng {{count}}",
+    "points": "{{count}} điểm",
+    "wordsCount": "{{count}} từ",
+    "listenTo": "Nghe phát âm “{{word}}”"
+  },
+  "game": {
+    "match": {
+      "name": "Ghép cặp",
+      "meta": "Dễ · khoảng 2 phút",
+      "desc": "Nối từ tiếng Anh với nghĩa tiếng Việt càng nhanh càng tốt. Hợp để làm nóng đầu lượt.",
+      "tags": ["Nhớ nghĩa", "Phản xạ"],
+      "needs": "Cần ít nhất 2 từ có nghĩa"
+    },
+    "quiz": {
+      "name": "Trắc nghiệm nhanh",
+      "meta": "Dễ · khoảng 3 phút",
+      "desc": "Chọn 1 trong 4 nghĩa. Đổi chiều Việt → Anh, hoặc đoán từ qua ảnh minh hoạ của bạn.",
+      "tags": ["Nhớ nghĩa", "Hình ảnh"],
+      "needs": "Cần ít nhất 1 từ có nghĩa"
+    },
+    "listen": {
+      "name": "Nghe & gõ",
+      "meta": "Vừa · khoảng 4 phút",
+      "desc": "Nghe phát âm rồi gõ lại đúng từ. Luyện tai và chính tả cùng lúc, có nút nghe chậm.",
+      "tags": ["Nghe", "Chính tả"],
+      "needs": "Cần từ tiếng Anh có nghĩa"
+    },
+    "scramble": {
+      "name": "Xếp chữ",
+      "meta": "Vừa · khoảng 4 phút",
+      "desc": "Các chữ cái bị xáo trộn, nhìn nghĩa và xếp lại thành từ đúng. Nhớ mặt chữ rất lâu.",
+      "tags": ["Chính tả", "Mặt chữ"],
+      "needs": "Cần từ 3–18 chữ cái, không có số hay ký hiệu"
+    },
+    "fill": {
+      "name": "Điền từ vào câu",
+      "meta": "Khó · khoảng 5 phút",
+      "desc": "Dùng câu ví dụ bạn đã lưu, đục 1 chỗ trống và chọn từ hợp ngữ cảnh. Biết từ dùng ra sao.",
+      "tags": ["Ngữ cảnh", "Cách dùng"],
+      "needs": "Cần từ có câu ví dụ chứa chính từ đó"
+    },
+    "challenge": {
+      "name": "Thử thách 60 giây",
+      "meta": "Trộn câu hỏi · 3 mạng",
+      "desc": "Câu hỏi đổi chiều liên tục, đúng liên tiếp thì điểm nhân lên. Phá kỷ lục của chính bạn.",
+      "tags": ["Tổng hợp", "Tốc độ"],
+      "needs": "Cần ít nhất 4 từ có nghĩa"
+    }
+  },
+  "hub": {
+    "title": "Trò chơi từ vựng",
+    "subtitle": "Chơi với chính những từ bạn đã lưu. Mỗi lượt khoảng 5 phút, từ nào sai sẽ quay lại ở lượt sau cho tới khi bạn nhớ.",
+    "days": "{{count}} ngày",
+    "words": "{{count}} từ",
+    "streak": "Chuỗi chơi liên tiếp",
+    "today": "Đã chơi hôm nay",
+    "toReview": "Cần ôn lại",
+    "sourceLabel": "Chọn bộ từ",
+    "topic": "Chủ đề",
+    "allTopics": "Tất cả",
+    "count": "Số từ",
+    "preferWeak": "Ưu tiên từ chưa thuộc & hay sai",
+    "summary": "{{count}} từ phù hợp · {{unlearned}} từ chưa thuộc",
+    "gamesLabel": "Danh sách trò chơi",
+    "allUsable": "Dùng được cả {{count}} từ",
+    "someUsable": "{{usable}}/{{total}} từ dùng được",
+    "needPool": "Cần ít nhất {{count}} từ có nghĩa trong kho",
+    "best": "Kỷ lục: {{count}} điểm",
+    "play": "Chơi",
+    "start": "Bắt đầu",
+    "emptyTitle": "Chưa có từ nào để chơi",
+    "emptyText": "Trò chơi dùng các từ bạn đã lưu (cần có nghĩa). Hãy thêm vài từ hoặc chọn chủ đề khác.",
+    "goVocab": "Đến Từ vựng của tôi",
+    "weakLabel": "Từ cần ôn",
+    "weakTitle": "Những từ bạn hay sai",
+    "moreWords": "+{{count}} từ khác",
+    "reviewNow": "Ôn {{count}} từ này ngay"
+  },
+  "match": {
+    "title": "Nối từ với nghĩa đúng",
+    "help": "Chọn một từ bên trái, rồi chọn nghĩa bên phải. Ghép đúng hết để qua vòng.",
+    "round": "Vòng {{current}}/{{total}}",
+    "progress": "Đã ghép {{done}}/{{total}}",
+    "misses": "Sai {{count}}"
+  },
+  "quiz": {
+    "modeLabel": "Kiểu câu hỏi",
+    "mode": { "en": "Anh → Việt", "vi": "Việt → Anh", "img": "Nhìn ảnh" },
+    "noImages": "Chưa có từ nào trong lượt này có ảnh",
+    "askMeaning": "Nghĩa của từ này là gì?",
+    "askWord": "Từ tiếng Anh nào có nghĩa này?",
+    "askImage": "Ảnh này là từ nào?",
+    "keys": "Bấm phím 1–4 để chọn nhanh · Space để nghe lại"
+  },
+  "challenge": {
+    "subtitle": "Trả lời càng nhiều càng tốt trước khi hết giờ",
+    "timeLeft": "Còn {{seconds}} giây",
+    "lives": "Còn {{count}} mạng"
+  },
+  "listen": {
+    "title": "Nghe rồi gõ lại từ bạn nghe được",
+    "clue": "Gợi ý: {{count}} chữ cái",
+    "play": "Phát âm thanh",
+    "slow": "Nghe chậm",
+    "accent": "Giọng đọc",
+    "inputLabel": "Từ bạn nghe được",
+    "placeholder": "Gõ từ ở đây…",
+    "hint": "Mở 1 chữ (−{{points}} điểm)",
+    "check": "Kiểm tra · Enter",
+    "wrong": "Chưa đúng, đáp án là “{{word}}”. Từ này sẽ quay lại ở lượt sau."
+  },
+  "scramble": {
+    "title": "Xếp lại thành từ có nghĩa",
+    "clueLabel": "Nghĩa cần đoán",
+    "letters": "{{count}} chữ cái",
+    "slotsLabel": "Từ đang xếp",
+    "tilesLabel": "Chữ cái",
+    "returnLetter": "Trả chữ {{letter}}",
+    "emptySlot": "Ô trống {{n}}",
+    "wrong": "Chưa đúng. Bấm vào ô để đổi chữ, hoặc dùng gợi ý.",
+    "clear": "Xoá hết",
+    "hint": "Gợi ý chữ tiếp theo (−{{points}})",
+    "skip": "Bỏ qua câu này",
+    "solvedAfterMiss": "Xếp xong rồi! Câu này tính là sai vì có lần xếp nhầm.",
+    "help": "Bấm chữ cái để xếp vào ô, bấm vào ô để trả chữ lại. Có thể gõ thẳng bằng bàn phím, Backspace để xoá."
+  },
+  "fill": {
+    "title": "Chọn từ hợp với chỗ trống",
+    "help": "Câu lấy từ phần “Ví dụ” bạn đã lưu cho từ đó. Bấm phím 1–4 để chọn nhanh.",
+    "sentenceLabel": "Câu cần điền",
+    "blank": "chỗ trống",
+    "hint": "Xem nghĩa của từ cần điền (−{{points}} điểm)",
+    "hintShown": "Từ cần điền có nghĩa: {{meaning}}",
+    "wrong": "Chưa đúng, bạn chọn “{{given}}”"
+  },
+  "feedback": {
+    "correct": "Chính xác! +{{points}} điểm",
+    "wrongRetry": "Chưa đúng, từ này sẽ quay lại ở lượt sau",
+    "next": "Câu tiếp · Enter"
+  },
+  "result": {
+    "summaryLabel": "Tổng kết lượt chơi",
+    "ringLabel": "Đúng {{right}} trên {{total}} từ, {{pct}} phần trăm",
+    "rightOf": "{{right}}/{{total}} đúng",
+    "perfect": "Hoàn hảo, không sai từ nào!",
+    "great": "Làm tốt lắm!",
+    "good": "Khá lắm, ôn thêm chút nữa nhé.",
+    "keepGoing": "Cứ tiếp tục, lượt sau sẽ tốt hơn.",
+    "newRecord": "Kỷ lục mới!",
+    "score": "Điểm",
+    "scoreWithBest": "Điểm (kỷ lục cũ: {{best}})",
+    "bestStreak": "Chuỗi đúng dài nhất",
+    "time": "Thời gian",
+    "replayWrong": "Chơi lại {{count}} từ sai",
+    "playAgain": "Chơi lại lượt này",
+    "otherGame": "Chọn trò chơi khác",
+    "reviewTitle": "Cần ôn lại",
+    "reviewNote": "Các từ này sẽ được ưu tiên ở lượt sau",
+    "noMistakes": "Không có từ nào sai trong lượt này.",
+    "colWord": "Từ",
+    "colMeaning": "Nghĩa đúng",
+    "colGiven": "Bạn đã trả lời",
+    "colListen": "Nghe",
+    "learnedTitle": "Bạn đã nhớ chắc {{count}} từ",
+    "learnedText": "Đúng liên tiếp ở {{count}} trò khác nhau. Đánh dấu “Đã thuộc” để chúng ít xuất hiện hơn ở lượt sau.",
+    "markLearned": "Đánh dấu {{count}} từ là Đã thuộc",
+    "pickOne": "Chọn ít nhất 1 từ",
+    "saved": "Đã lưu"
+  },
+  "exit": {
+    "title": "Thoát lượt chơi?",
+    "message": "Kết quả của lượt đang chơi sẽ không được lưu.",
+    "confirm": "Thoát",
+    "cancel": "Chơi tiếp"
+  }
+}

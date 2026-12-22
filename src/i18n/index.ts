@@ -7,6 +7,7 @@ import { initReactI18next } from "react-i18next";
 import enAdmin from "./locales/en/admin.json";
 import enAuth from "./locales/en/auth.json";
 import enCommon from "./locales/en/common.json";
+import enGames from "./locales/en/games.json";
 import enHome from "./locales/en/home.json";
 import enLanding from "./locales/en/landing.json";
 import enNote from "./locales/en/note.json";
@@ -17,6 +18,7 @@ import enShortcuts from "./locales/en/shortcuts.json";
 import viAdmin from "./locales/vi/admin.json";
 import viAuth from "./locales/vi/auth.json";
 import viCommon from "./locales/vi/common.json";
+import viGames from "./locales/vi/games.json";
 import viHome from "./locales/vi/home.json";
 import viLanding from "./locales/vi/landing.json";
 import viNote from "./locales/vi/note.json";
@@ -46,6 +48,7 @@ export const resources = {
     profile: viProfile,
     admin: viAdmin,
     shortcuts: viShortcuts,
+    games: viGames,
   },
   en: {
     common: enCommon,
@@ -57,6 +60,7 @@ export const resources = {
     profile: enProfile,
     admin: enAdmin,
     shortcuts: enShortcuts,
+    games: enGames,
   },
 } as const;
 
@@ -77,6 +81,7 @@ i18n
       "profile",
       "admin",
       "shortcuts",
+      "games",
     ],
     defaultNS: "common",
     detection: {

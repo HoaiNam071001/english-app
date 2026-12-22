@@ -16,12 +16,15 @@ export const getGoogleAudioLink = (text: string, type: AccentType) => {
 export const playAudio = async (
   url?: string,
   textToSpeak?: string,
-  accent: AccentType = AccentType.US
+  accent: AccentType = AccentType.US,
+  /** Tốc độ phát (1 = bình thường, <1 = chậm hơn). Áp dụng cho cả file MP3 lẫn giọng trình duyệt. */
+  rate = 1
 ) => {
   // 1. Ưu tiên chạy file MP3 từ URL
   if (url && url.trim()) {
     try {
       const audio = new Audio(url);
+      audio.playbackRate = rate;
 
       const isGoogle =
         url.includes("google.com") || url.includes("gstatic.com");
@@ -44,7 +47,7 @@ export const playAudio = async (
     const utterance = new SpeechSynthesisUtterance(textToSpeak);
 
     utterance.lang = accent === AccentType.UK ? "en-GB" : "en-US";
-    utterance.rate = 0.9;
+    utterance.rate = 0.9 * rate;
 
     utterance.volume = VOL_NATIVE_BROWSER;
 

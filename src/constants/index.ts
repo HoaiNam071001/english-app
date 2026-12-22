@@ -74,6 +74,9 @@ export const STORAGE_KEY = {
   VOCAB_FIELDS_CONFIG: "VOCAB_FIELDS_CONFIG",
 
   REVIEW_CONFIG: "REVIEW_CONFIG",
+
+  GAME_STATS: "GAME_STATS",
+  GAME_SETTINGS: "GAME_SETTINGS",
 };
 
 export const ADMIN_INFO = {
@@ -387,6 +390,7 @@ export const ROUTES = {
   SHARED: "/shared",
   NOTE: "/note",
   PROFILE: "/profile",
+  GAMES: "/games",
 
   // Admin Area
   ADMIN: {

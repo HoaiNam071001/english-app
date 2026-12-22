@@ -11,6 +11,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { UserRole } from "@/types";
 import {
   Book,
+  Gamepad2,
   Globe,
   House,
   LucideIcon,
@@ -69,6 +70,15 @@ export const MainHeader = () => {
         path: ROUTES.NOTE,
         icon: NotebookPen,
         isActive: checkIsActive(ROUTES.NOTE),
+        isVisible: true,
+        variant: "default",
+      },
+      {
+        key: "games",
+        label: t("nav.games"),
+        path: ROUTES.GAMES,
+        icon: Gamepad2,
+        isActive: checkIsActive(ROUTES.GAMES),
         isVisible: true,
         variant: "default",
       },

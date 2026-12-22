@@ -1,0 +1,197 @@
+{
+  "shell": {
+    "exit": "Quit game",
+    "question": "Question {{current}}/{{total}}",
+    "questionLabel": "Question",
+    "streak_one": "{{count}} in a row",
+    "streak_other": "{{count}} in a row",
+    "points_one": "{{count}} point",
+    "points_other": "{{count}} points",
+    "wordsCount_one": "{{count}} word",
+    "wordsCount_other": "{{count}} words",
+    "listenTo": "Listen to “{{word}}”"
+  },
+  "game": {
+    "match": {
+      "name": "Match pairs",
+      "meta": "Easy · about 2 min",
+      "desc": "Match each English word to its Vietnamese meaning as fast as you can. A good warm-up.",
+      "tags": ["Meaning", "Speed"],
+      "needs": "Needs at least 2 words with a meaning"
+    },
+    "quiz": {
+      "name": "Quick quiz",
+      "meta": "Easy · about 3 min",
+      "desc": "Pick 1 of 4 meanings. Flip to Vietnamese → English, or guess the word from your own picture.",
+      "tags": ["Meaning", "Pictures"],
+      "needs": "Needs at least 1 word with a meaning"
+    },
+    "listen": {
+      "name": "Listen & type",
+      "meta": "Medium · about 4 min",
+      "desc": "Hear the word, then type it. Trains your ear and spelling together, with a slow replay.",
+      "tags": ["Listening", "Spelling"],
+      "needs": "Needs English words with a meaning"
+    },
+    "scramble": {
+      "name": "Unscramble",
+      "meta": "Medium · about 4 min",
+      "desc": "The letters are shuffled: read the meaning and put them back in order. Great for spelling.",
+      "tags": ["Spelling", "Word shape"],
+      "needs": "Needs words of 3–18 letters, no digits or symbols"
+    },
+    "fill": {
+      "name": "Fill the gap",
+      "meta": "Hard · about 5 min",
+      "desc": "Uses the example sentences you saved, with one gap. Pick the word that fits the context.",
+      "tags": ["Context", "Usage"],
+      "needs": "Needs words whose example contains the word"
+    },
+    "challenge": {
+      "name": "60-second challenge",
+      "meta": "Mixed questions · 3 lives",
+      "desc": "The question direction keeps changing and streaks multiply your score. Beat your own best.",
+      "tags": ["Mixed", "Speed"],
+      "needs": "Needs at least 4 words with a meaning"
+    }
+  },
+  "hub": {
+    "title": "Vocabulary games",
+    "subtitle": "Play with the words you saved. Each round takes about 5 minutes, and missed words come back until you know them.",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "words_one": "{{count}} word",
+    "words_other": "{{count}} words",
+    "streak": "Day streak",
+    "today": "Played today",
+    "toReview": "To review",
+    "sourceLabel": "Choose words",
+    "topic": "Topic",
+    "allTopics": "All",
+    "count": "Words",
+    "preferWeak": "Prefer unlearned & often-missed words",
+    "summary": "{{count}} matching words · {{unlearned}} not learned yet",
+    "gamesLabel": "Games",
+    "allUsable_one": "Works with {{count}} word",
+    "allUsable_other": "Works with all {{count}} words",
+    "someUsable": "{{usable}}/{{total}} words usable",
+    "needPool_one": "Needs at least {{count}} word with a meaning",
+    "needPool_other": "Needs at least {{count}} words with a meaning",
+    "best": "Best: {{count}} pts",
+    "play": "Play",
+    "start": "Start",
+    "emptyTitle": "No words to play with yet",
+    "emptyText": "Games use the words you saved (they need a meaning). Add a few words or pick another topic.",
+    "goVocab": "Go to My Vocabulary",
+    "weakLabel": "Words to review",
+    "weakTitle": "Words you often miss",
+    "moreWords_one": "+{{count}} more",
+    "moreWords_other": "+{{count}} more",
+    "reviewNow_one": "Review this word now",
+    "reviewNow_other": "Review these {{count}} words now"
+  },
+  "match": {
+    "title": "Match words to meanings",
+    "help": "Pick a word on the left, then its meaning on the right. Match them all to finish the round.",
+    "round": "Round {{current}}/{{total}}",
+    "progress": "Matched {{done}}/{{total}}",
+    "misses_one": "{{count}} miss",
+    "misses_other": "{{count}} misses"
+  },
+  "quiz": {
+    "modeLabel": "Question type",
+    "mode": { "en": "EN → VI", "vi": "VI → EN", "img": "Picture" },
+    "noImages": "No word in this round has a picture",
+    "askMeaning": "What does this word mean?",
+    "askWord": "Which English word means this?",
+    "askImage": "Which word is this picture?",
+    "keys": "Press 1–4 to answer · Space to listen again"
+  },
+  "challenge": {
+    "subtitle": "Answer as many as you can before time runs out",
+    "timeLeft": "{{seconds}}s left",
+    "lives_one": "{{count}} life left",
+    "lives_other": "{{count}} lives left"
+  },
+  "listen": {
+    "title": "Listen, then type what you hear",
+    "clue_one": "Clue: {{count}} letter",
+    "clue_other": "Clue: {{count}} letters",
+    "play": "Play sound",
+    "slow": "Play slowly",
+    "accent": "Accent",
+    "inputLabel": "The word you heard",
+    "placeholder": "Type the word…",
+    "hint": "Reveal a letter (−{{points}} pts)",
+    "check": "Check · Enter",
+    "wrong": "Not quite, it's “{{word}}”. This word will come back next round."
+  },
+  "scramble": {
+    "title": "Unscramble the word",
+    "clueLabel": "Meaning to guess",
+    "letters_one": "{{count}} letter",
+    "letters_other": "{{count}} letters",
+    "slotsLabel": "Your word",
+    "tilesLabel": "Letters",
+    "returnLetter": "Return letter {{letter}}",
+    "emptySlot": "Empty slot {{n}}",
+    "wrong": "Not quite. Tap a slot to change it, or use a hint.",
+    "clear": "Clear",
+    "hint": "Next letter (−{{points}})",
+    "skip": "Skip",
+    "solvedAfterMiss": "Solved! It counts as a miss because of an earlier wrong try.",
+    "help": "Tap letters to place them, tap a slot to take one back. You can also type, and use Backspace."
+  },
+  "fill": {
+    "title": "Pick the word that fits",
+    "help": "Sentences come from the examples you saved. Press 1–4 to answer.",
+    "sentenceLabel": "Sentence",
+    "blank": "gap",
+    "hint": "Show the meaning (−{{points}} pts)",
+    "hintShown": "The missing word means: {{meaning}}",
+    "wrong": "Not quite, you picked “{{given}}”"
+  },
+  "feedback": {
+    "correct": "Correct! +{{points}} pts",
+    "wrongRetry": "Not quite, this word will come back next round",
+    "next": "Next · Enter"
+  },
+  "result": {
+    "summaryLabel": "Round summary",
+    "ringLabel": "{{right}} of {{total}} words right, {{pct}} percent",
+    "rightOf": "{{right}}/{{total}} right",
+    "perfect": "Perfect, not a single miss!",
+    "great": "Great job!",
+    "good": "Nice, a bit more practice to go.",
+    "keepGoing": "Keep going, next round will be better.",
+    "newRecord": "New best!",
+    "score": "Score",
+    "scoreWithBest": "Score (previous best: {{best}})",
+    "bestStreak": "Longest streak",
+    "time": "Time",
+    "replayWrong_one": "Replay the missed word",
+    "replayWrong_other": "Replay {{count}} missed words",
+    "playAgain": "Play this round again",
+    "otherGame": "Choose another game",
+    "reviewTitle": "To review",
+    "reviewNote": "These words get priority next round",
+    "noMistakes": "No misses this round.",
+    "colWord": "Word",
+    "colMeaning": "Meaning",
+    "colGiven": "Your answer",
+    "colListen": "Listen",
+    "learnedTitle_one": "You know {{count}} word well",
+    "learnedTitle_other": "You know {{count}} words well",
+    "learnedText": "Right in a row across {{count}} different games. Mark them as learned so they show up less often.",
+    "markLearned_one": "Mark {{count}} word as learned",
+    "markLearned_other": "Mark {{count}} words as learned",
+    "pickOne": "Pick at least 1 word",
+    "saved": "Saved"
+  },
+  "exit": {
+    "title": "Quit this round?",
+    "message": "Your progress in this round won't be saved.",
+    "confirm": "Quit",
+    "cancel": "Keep playing"
+  }
+}
