@@ -219,7 +219,7 @@ export const GameHub = ({
                     big ? "lg:col-span-3" : "lg:col-span-2",
                   )}
                 >
-                  <div className={cn("game-gradient relative flex justify-center", big ? "h-48" : "h-32")}>
+                  <div className={cn("game-gradient relative flex justify-center overflow-hidden", big ? "h-48" : "h-32")}>
                     <GameArt id={g.id} className="h-full py-2" />
                     {dimension && (
                       <span className="absolute top-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs font-bold text-white">
