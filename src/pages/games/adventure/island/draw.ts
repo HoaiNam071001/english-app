@@ -1,47 +1,10 @@
+import { box, circle, Ctx, ellipse, hash, poly, slimeBody, TAU } from "../canvas";
 import { ENEMY, HERO, IslandEngine } from "./engine";
 import { GROUND_Y, IslandWorld, ROWS, TILE } from "./levels";
-
-type Ctx = CanvasRenderingContext2D;
 
 const VIEW_H = ROWS * TILE;
 /** Màn hình hẹp vẫn phải thấy ít nhất chừng này bề ngang để kịp né phía trước. */
 const MIN_VIEW_W = 560;
-const TAU = Math.PI * 2;
-
-/** Số giả ngẫu nhiên cố định theo vị trí, để cây cỏ không nhấp nháy giữa các khung hình. */
-const hash = (n: number) => {
-  const s = Math.sin(n * 127.1) * 43758.5453;
-  return s - Math.floor(s);
-};
-
-const circle = (c: Ctx, x: number, y: number, r: number, color: string) => {
-  c.fillStyle = color;
-  c.beginPath();
-  c.arc(x, y, r, 0, TAU);
-  c.fill();
-};
-
-const ellipse = (c: Ctx, x: number, y: number, rx: number, ry: number, color: string, rotate = 0) => {
-  c.fillStyle = color;
-  c.beginPath();
-  c.ellipse(x, y, rx, ry, rotate, 0, TAU);
-  c.fill();
-};
-
-const box = (c: Ctx, x: number, y: number, w: number, h: number, r: number | number[], color: string) => {
-  c.fillStyle = color;
-  c.beginPath();
-  c.roundRect(x, y, w, h, r);
-  c.fill();
-};
-
-const poly = (c: Ctx, points: [number, number][], color: string) => {
-  c.fillStyle = color;
-  c.beginPath();
-  points.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
-  c.closePath();
-  c.fill();
-};
 
 // ---------- Phông nền ----------
 
@@ -372,17 +335,6 @@ const drawHero = (c: Ctx, e: IslandEngine) => {
   c.restore();
 };
 
-const drawSlimeBody = (c: Ctx, w: number, h: number, color: string) => {
-  c.fillStyle = color;
-  c.beginPath();
-  c.moveTo(-w / 2, 0);
-  c.bezierCurveTo(-w * 0.58, -h * 0.75, -w * 0.3, -h, 0, -h);
-  c.bezierCurveTo(w * 0.3, -h, w * 0.58, -h * 0.75, w / 2, 0);
-  c.quadraticCurveTo(0, h * 0.12, -w / 2, 0);
-  c.fill();
-  ellipse(c, -w * 0.2, -h * 0.72, w * 0.11, h * 0.09, "rgba(255,255,255,.65)", -0.5);
-};
-
 const drawEnemies = (c: Ctx, e: IslandEngine) => {
   for (const m of e.enemies) {
     if (m.dead && m.squash <= 0) continue;
@@ -392,7 +344,7 @@ const drawEnemies = (c: Ctx, e: IslandEngine) => {
     if (m.kind === "slime") {
       const wobble = m.dead ? 0.7 : Math.sin(e.time * 7 + m.x * 0.02) * 0.09;
       c.scale(1 + wobble, 1 - wobble);
-      drawSlimeBody(c, ENEMY.w + 6, ENEMY.h + 4, e.world.slime);
+      slimeBody(c, ENEMY.w + 6, ENEMY.h + 4, e.world.slime);
       ellipse(c, -9, -17, 4.5, 6, "#fff");
       ellipse(c, 5, -17, 4.5, 6, "#fff");
       circle(c, -10, -16, 2.6, "#1c1917");
@@ -430,7 +382,7 @@ const drawBoss = (c: Ctx, e: IslandEngine) => {
   c.translate(b.x - b.attack * 34 + jolt, GROUND_Y);
   c.scale(1 + breathe, 1 - breathe + b.attack * 0.14);
   ellipse(c, 0, 2, 92, 9, "rgba(0,0,0,.25)");
-  drawSlimeBody(c, 172, 136, e.world.slime);
+  slimeBody(c, 172, 136, e.world.slime);
   // Vương miện
   poly(
     c,
@@ -461,7 +413,7 @@ const drawBoss = (c: Ctx, e: IslandEngine) => {
   poly(c, [[14, -42], [4, -42], [9, -31]], "#fff");
   if (b.flash > 0) {
     c.globalAlpha = b.flash * 0.8;
-    drawSlimeBody(c, 172, 136, "#fff");
+    slimeBody(c, 172, 136, "#fff");
     c.globalAlpha = 1;
   }
   c.restore();

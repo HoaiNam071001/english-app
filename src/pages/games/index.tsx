@@ -23,6 +23,7 @@ import { ScrambleGame } from "./components/ScrambleGame";
 import { SentenceGame } from "./components/SentenceGame";
 import { TrueFalseGame } from "./components/TrueFalseGame";
 import { WordSearchGame } from "./components/WordSearchGame";
+import { Difficulty, DifficultyContext } from "./difficulty";
 import "./games.css";
 import { getGameMeta } from "./meta";
 import { GameId, GameOutcome, GameProps } from "./types";
@@ -32,12 +33,24 @@ import { buildSession, hasMeaning } from "./utils";
 // Tải riêng khi mở: trò 3D kéo theo thư viện three.js khá nặng
 const SpaceGame = lazy(() => import("./adventure/space/SpaceGame"));
 const IslandGame = lazy(() => import("./adventure/island/IslandGame"));
+const PenaltyGame = lazy(() => import("./adventure/penalty/PenaltyGame"));
+const UfoGame = lazy(() => import("./adventure/ufo/UfoGame"));
+const TowerGame = lazy(() => import("./adventure/tower/TowerGame"));
+const SnakeGame = lazy(() => import("./adventure/snake/SnakeGame"));
+const MinerGame = lazy(() => import("./adventure/miner/MinerGame"));
+const CastleGame = lazy(() => import("./adventure/castle/CastleGame"));
 
 const ChallengeGame = (p: GameProps) => <QuizGame {...p} challenge />;
 
 const GAME_COMPONENTS: Record<GameId, ComponentType<GameProps>> = {
   space: SpaceGame,
   island: IslandGame,
+  penalty: PenaltyGame,
+  ufo: UfoGame,
+  tower: TowerGame,
+  snake: SnakeGame,
+  miner: MinerGame,
+  castle: CastleGame,
   match: MatchGame,
   quiz: QuizGame,
   memory: MemoryGame,
@@ -56,7 +69,7 @@ const DEFAULT_SETTINGS: GameSettings = { topicId: ALL_TOPICS, count: 20, preferW
 
 type Screen =
   | { name: "hub" }
-  | { name: "play"; game: GameId; words: VocabularyItem[]; run: number }
+  | { name: "play"; game: GameId; difficulty: Difficulty; words: VocabularyItem[]; run: number }
   | { name: "result"; game: GameId; words: VocabularyItem[]; outcome: GameOutcome; prevBest: number };
 
 const GamesContent = () => {
@@ -107,7 +120,7 @@ const GamesContent = () => {
   );
 
   const start = useCallback(
-    (game: GameId, explicit?: VocabularyItem[]) => {
+    (game: GameId, difficulty: Difficulty, explicit?: VocabularyItem[]) => {
       const meta = getGameMeta(game);
       const eligible = (explicit ?? candidates).filter(meta.eligible);
       const words = explicit
@@ -116,14 +129,21 @@ const GamesContent = () => {
           ? eligible // thử thách tự xáo và lặp lại tới khi hết giờ
           : buildSession(eligible, settings.count, settings.preferWeak, stats);
       if (words.length < meta.minWords) return;
-      setScreen((s) => ({ name: "play", game, words, run: (s.name === "play" ? s.run : 0) + 1 }));
+      setScreen((s) => ({
+        name: "play",
+        game,
+        difficulty,
+        words,
+        run: (s.name === "play" ? s.run : 0) + 1,
+      }));
     },
     [candidates, settings.count, settings.preferWeak, stats],
   );
 
   const finish = useCallback(
-    (game: GameId, words: VocabularyItem[]) => (o: Omit<GameOutcome, "gameId">) => {
-      const outcome = { ...o, gameId: game };
+    (game: GameId, difficulty: Difficulty, words: VocabularyItem[]) =>
+      (o: Omit<GameOutcome, "gameId" | "difficulty">) => {
+      const outcome = { ...o, gameId: game, difficulty };
       const { prevBest } = record(outcome);
       setScreen({ name: "result", game, words, outcome, prevBest });
     },
@@ -131,7 +151,7 @@ const GamesContent = () => {
   );
 
   const onFinish = useMemo(
-    () => (screen.name === "play" ? finish(screen.game, screen.words) : undefined),
+    () => (screen.name === "play" ? finish(screen.game, screen.difficulty, screen.words) : undefined),
     [screen, finish],
   );
 
@@ -152,15 +172,17 @@ const GamesContent = () => {
   if (screen.name === "play") {
     const Game = GAME_COMPONENTS[screen.game];
     return (
-      <Suspense fallback={<SkeletonBox instance={appShellSkeleton} className="h-full" />}>
-        <Game
-          key={screen.run}
-          words={screen.words}
-          pool={pool}
-          onFinish={onFinish!}
-          onExit={exitGame}
-        />
-      </Suspense>
+      <DifficultyContext.Provider value={screen.difficulty}>
+        <Suspense fallback={<SkeletonBox instance={appShellSkeleton} className="h-full" />}>
+          <Game
+            key={screen.run}
+            words={screen.words}
+            pool={pool}
+            onFinish={onFinish!}
+            onExit={exitGame}
+          />
+        </Suspense>
+      </DifficultyContext.Provider>
     );
   }
 
@@ -171,7 +193,8 @@ const GamesContent = () => {
         words={screen.words}
         stats={stats}
         prevBest={screen.prevBest}
-        onReplay={(words) => start(screen.game, words)}
+        onReplay={(words) => start(screen.game, screen.outcome.difficulty, words)}
+        onHarder={(difficulty) => start(screen.game, difficulty)}
         onBack={() => setScreen({ name: "hub" })}
         onMarkLearned={(ids) => bulkMarkLearned(ids, true)}
       />

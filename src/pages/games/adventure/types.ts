@@ -16,5 +16,3 @@ export interface StageProps {
   onPoints: (points: number) => void;
   onComplete: () => void;
 }
-
-export const MAX_LIVES = 3;

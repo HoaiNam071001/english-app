@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { CSSProperties, useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useDifficulty } from "../difficulty";
 import { pop } from "../meta";
 import { speakWord } from "../speech";
 import { GameProps } from "../types";
@@ -46,6 +47,7 @@ const Balloon = ({ color, popped }: { color: string; popped: boolean }) => (
 
 export const BalloonGame = ({ words, pool, onFinish, onExit }: GameProps) => {
   const { t } = useTranslation("games");
+  const { tuning } = useDifficulty();
   const run = useGameRun(onFinish);
   const { answer, finish, streak } = run;
   const [queue] = useState(() => shuffle(words));
@@ -143,7 +145,7 @@ export const BalloonGame = ({ words, pool, onFinish, onExit }: GameProps) => {
                 }}
                 style={
                   {
-                    "--rise": `${pace * LANE_PACE[i]}s`,
+                    "--rise": `${(pace * LANE_PACE[i]) / tuning.speed}s`,
                     "--rest": `${22 + (i % 2) * 16}%`,
                   } as CSSProperties
                 }

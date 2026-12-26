@@ -11,98 +11,140 @@
   "game": {
     "space": {
       "name": "Phi thuyền từ vựng",
-      "meta": "3D · 5 hành tinh · 3 mạng",
+      "meta": "5 hành tinh · né thiên thạch",
       "desc": "Lái phi thuyền né thiên thạch, nhặt ngọc rồi lao qua đúng cổng mang đáp án. Mỗi hành tinh bay nhanh hơn, nhiều thử thách hơn.",
       "tags": ["Phản xạ", "Nghe", "Ngữ cảnh"],
       "needs": "Cần ít nhất 4 từ có nghĩa"
     },
     "island": {
       "name": "Đảo phiêu lưu",
-      "meta": "2D · 5 hòn đảo · đánh trùm",
+      "meta": "5 hòn đảo · đánh trùm",
       "desc": "Cùng cáo nhỏ chạy nhảy, đạp slime, nhặt xu. Trả lời câu hỏi để mở cổng và hạ gục Vua Slime ở cuối mỗi đảo.",
       "tags": ["Khám phá", "Đủ kiểu câu hỏi"],
       "needs": "Cần ít nhất 4 từ có nghĩa"
     },
+    "penalty": {
+      "name": "Sút phạt đền",
+      "meta": "5 sân vận động · thủ môn",
+      "desc": "Chọn bia có đáp án đúng rồi canh thanh lực để sút. Đúng thì thủ môn đổ người sai hướng, sai thì bị bắt bóng.",
+      "tags": ["Bóng đá", "Canh lực"],
+      "needs": "Cần ít nhất 4 từ có nghĩa"
+    },
+    "ufo": {
+      "name": "Săn UFO",
+      "meta": "5 vùng trời · bắn laser",
+      "desc": "Đĩa bay mang đáp án đang áp sát nông trại. Ngắm và bắn đúng chiếc trước khi chúng tới nơi, bắn nhầm là bị phản công.",
+      "tags": ["Ngắm bắn", "Phản xạ"],
+      "needs": "Cần ít nhất 4 từ có nghĩa"
+    },
+    "tower": {
+      "name": "Xây tháp",
+      "meta": "5 vùng đất · xếp khối",
+      "desc": "Mỗi câu đúng được một khối trượt ngang. Thả thật chuẩn để tháp cao vút, lệch bao nhiêu bị cắt bấy nhiêu.",
+      "tags": ["Khéo tay", "Đủ kiểu câu hỏi"],
+      "needs": "Cần ít nhất 4 từ có nghĩa"
+    },
+    "snake": {
+      "name": "Rắn săn chữ",
+      "meta": "5 khu vườn · đánh vần",
+      "desc": "Nhìn nghĩa, lái rắn ăn từng chữ cái theo đúng thứ tự của từ tiếng Anh. Tránh chữ gây nhiễu, đá và chính cái đuôi.",
+      "tags": ["Chính tả", "Phản xạ"],
+      "needs": "Cần ít nhất 4 từ dài 3–18 chữ cái"
+    },
+    "miner": {
+      "name": "Đào vàng",
+      "meta": "5 mỏ quặng · móc câu",
+      "desc": "Móc câu đung đưa, thả đúng lúc để gắp cục quặng mang đáp án. Kim cương được thưởng điểm, đá thì nặng và chậm.",
+      "tags": ["Canh nhịp", "Nghe"],
+      "needs": "Cần ít nhất 4 từ có nghĩa"
+    },
+    "castle": {
+      "name": "Phòng thủ lâu đài",
+      "meta": "5 toà thành · gõ từ",
+      "desc": "Quái vật mang nghĩa tiếng Việt kéo tới cổng thành. Gõ đúng từ tiếng Anh để pháo bắn hạ chúng, mức Dễ thì chọn đáp án.",
+      "tags": ["Gõ từ", "Nhớ từ"],
+      "needs": "Cần ít nhất 4 từ dài 3–18 chữ cái"
+    },
     "balloon": {
       "name": "Bắn bong bóng",
-      "meta": "Vừa · khoảng 3 phút",
-      "desc": "Bốn quả bóng bay lên mang bốn từ. Bấm nổ đúng quả trước khi nó bay mất, càng đúng liên tiếp bóng càng nhanh.",
+      "meta": "Khoảng 3 phút",
+      "desc": "Mỗi quả bóng bay lên mang một từ. Bấm nổ đúng quả trước khi nó bay mất, càng đúng liên tiếp bóng càng nhanh.",
       "tags": ["Phản xạ", "Nhớ từ"],
       "needs": "Cần ít nhất 1 từ có nghĩa"
     },
     "memory": {
       "name": "Lật thẻ nhớ",
-      "meta": "Dễ · khoảng 4 phút",
+      "meta": "Khoảng 4 phút",
       "desc": "Lật một thẻ tiếng Anh và một thẻ tiếng Việt để tìm cặp cùng nghĩa. Lật thẻ nào nghe luôn phát âm thẻ đó.",
       "tags": ["Trí nhớ", "Nhớ nghĩa"],
       "needs": "Cần ít nhất 2 từ có nghĩa"
     },
     "hangman": {
       "name": "Bông hoa đoán chữ",
-      "meta": "Vừa · khoảng 5 phút",
+      "meta": "Khoảng 5 phút",
       "desc": "Nhìn nghĩa và đoán từng chữ cái của từ. Mỗi lần đoán sai bông hoa rụng một cánh, giữ hoa tới khi ra từ nhé.",
       "tags": ["Chính tả", "Mặt chữ"],
       "needs": "Cần từ 3–18 chữ cái, không có số hay ký hiệu"
     },
     "wordsearch": {
       "name": "Tìm từ ẩn",
-      "meta": "Vừa · khoảng 6 phút",
+      "meta": "Khoảng 6 phút",
       "desc": "Từ tiếng Anh trốn trong bảng chữ cái, bạn chỉ có nghĩa tiếng Việt làm gợi ý. Kéo tay để khoanh từ tìm được.",
       "tags": ["Mặt chữ", "Nhớ từ"],
       "needs": "Cần ít nhất 2 từ dài 3–10 chữ cái"
     },
     "sentence": {
       "name": "Xếp câu",
-      "meta": "Khó · khoảng 6 phút",
+      "meta": "Khoảng 6 phút",
       "desc": "Câu ví dụ của bạn bị cắt thành từng mảnh màu. Xếp lại đúng thứ tự rồi nghe đọc cả câu.",
       "tags": ["Ngữ pháp", "Cách dùng"],
       "needs": "Cần từ có câu ví dụ dài 3–14 từ"
     },
     "truefalse": {
       "name": "Đúng hay sai",
-      "meta": "Dễ · khoảng 2 phút",
+      "meta": "Khoảng 2 phút",
       "desc": "Một từ, một nghĩa: có khớp nhau không? Quyết định thật nhanh bằng phím ← và →.",
       "tags": ["Nhớ nghĩa", "Phản xạ"],
       "needs": "Cần ít nhất 1 từ có nghĩa"
     },
     "match": {
       "name": "Ghép cặp",
-      "meta": "Dễ · khoảng 2 phút",
+      "meta": "Khoảng 2 phút",
       "desc": "Nối từ tiếng Anh với nghĩa tiếng Việt càng nhanh càng tốt. Hợp để làm nóng đầu lượt.",
       "tags": ["Nhớ nghĩa", "Phản xạ"],
       "needs": "Cần ít nhất 2 từ có nghĩa"
     },
     "quiz": {
       "name": "Trắc nghiệm nhanh",
-      "meta": "Dễ · khoảng 3 phút",
-      "desc": "Chọn 1 trong 4 nghĩa. Đổi chiều Việt → Anh, hoặc đoán từ qua ảnh minh hoạ của bạn.",
+      "meta": "Khoảng 3 phút",
+      "desc": "Chọn nghĩa đúng của từ. Đổi chiều Việt → Anh, hoặc đoán từ qua ảnh minh hoạ của bạn.",
       "tags": ["Nhớ nghĩa", "Hình ảnh"],
       "needs": "Cần ít nhất 1 từ có nghĩa"
     },
     "listen": {
       "name": "Nghe & gõ",
-      "meta": "Vừa · khoảng 4 phút",
+      "meta": "Khoảng 4 phút",
       "desc": "Nghe phát âm rồi gõ lại đúng từ. Luyện tai và chính tả cùng lúc, có nút nghe chậm.",
       "tags": ["Nghe", "Chính tả"],
       "needs": "Cần từ tiếng Anh có nghĩa"
     },
     "scramble": {
       "name": "Xếp chữ",
-      "meta": "Vừa · khoảng 4 phút",
+      "meta": "Khoảng 4 phút",
       "desc": "Các chữ cái bị xáo trộn, nhìn nghĩa và xếp lại thành từ đúng. Nhớ mặt chữ rất lâu.",
       "tags": ["Chính tả", "Mặt chữ"],
       "needs": "Cần từ 3–18 chữ cái, không có số hay ký hiệu"
     },
     "fill": {
       "name": "Điền từ vào câu",
-      "meta": "Khó · khoảng 5 phút",
+      "meta": "Khoảng 5 phút",
       "desc": "Dùng câu ví dụ bạn đã lưu, đục 1 chỗ trống và chọn từ hợp ngữ cảnh. Biết từ dùng ra sao.",
       "tags": ["Ngữ cảnh", "Cách dùng"],
       "needs": "Cần từ có câu ví dụ chứa chính từ đó"
     },
     "challenge": {
       "name": "Thử thách 60 giây",
-      "meta": "Trộn câu hỏi · 3 mạng",
+      "meta": "Trộn câu hỏi · có số mạng",
       "desc": "Câu hỏi đổi chiều liên tục, đúng liên tiếp thì điểm nhân lên. Phá kỷ lục của chính bạn.",
       "tags": ["Tổng hợp", "Tốc độ"],
       "needs": "Cần ít nhất 4 từ có nghĩa"
@@ -125,19 +167,20 @@
     "skillLabel": "Lọc trò chơi theo kỹ năng",
     "skill": {
       "all": "Tất cả trò chơi",
-      "adventure": "Phiêu lưu",
+      "3d": "Trò 3D",
+      "2d": "Trò 2D",
       "meaning": "Nhớ nghĩa",
       "spelling": "Nghe & chính tả",
       "context": "Ngữ cảnh",
       "speed": "Tốc độ"
     },
-    "badge": { "space": "Phiêu lưu 3D", "island": "Phiêu lưu 2D" },
+    "badge": { "3d": "3D", "2d": "2D" },
     "gamesLabel": "Danh sách trò chơi",
     "allUsable": "Dùng được cả {{count}} từ",
     "someUsable": "{{usable}}/{{total}} từ dùng được",
     "needPool": "Cần ít nhất {{count}} từ có nghĩa trong kho",
-    "best": "Kỷ lục: {{count}} điểm",
-    "play": "Chơi",
+    "best": "Kỷ lục",
+    "playLabel": "Chọn mức để chơi {{name}}",
     "emptyTitle": "Chưa có từ nào để chơi",
     "emptyText": "Trò chơi dùng các từ bạn đã lưu (cần có nghĩa). Hãy thêm vài từ hoặc chọn chủ đề khác.",
     "goVocab": "Đến Từ vựng của tôi",
@@ -160,7 +203,7 @@
     "askMeaning": "Nghĩa của từ này là gì?",
     "askWord": "Từ tiếng Anh nào có nghĩa này?",
     "askImage": "Ảnh này là từ nào?",
-    "keys": "Bấm phím 1–4 để chọn nhanh · Space để nghe lại"
+    "keys": "Bấm phím số để chọn nhanh · Space để nghe lại"
   },
   "challenge": {
     "subtitle": "Trả lời càng nhiều càng tốt trước khi hết giờ",
@@ -169,6 +212,7 @@
   },
   "listen": {
     "title": "Nghe rồi gõ lại từ bạn nghe được",
+    "noClue": "Mức Khó: không có gợi ý",
     "clue": "Gợi ý: {{count}} chữ cái",
     "play": "Phát âm thanh",
     "slow": "Nghe chậm",
@@ -183,6 +227,8 @@
     "title": "Xếp lại thành từ có nghĩa",
     "clueLabel": "Nghĩa cần đoán",
     "letters": "{{count}} chữ cái",
+    "startsWith": "Bắt đầu bằng chữ {{letter}}",
+    "decoys": "Có {{count}} chữ thừa",
     "slotsLabel": "Từ đang xếp",
     "tilesLabel": "Chữ cái",
     "returnLetter": "Trả chữ {{letter}}",
@@ -196,7 +242,7 @@
   },
   "fill": {
     "title": "Chọn từ hợp với chỗ trống",
-    "help": "Câu lấy từ phần “Ví dụ” bạn đã lưu cho từ đó. Bấm phím 1–4 để chọn nhanh.",
+    "help": "Câu lấy từ phần “Ví dụ” bạn đã lưu cho từ đó. Bấm phím số để chọn nhanh.",
     "sentenceLabel": "Câu cần điền",
     "blank": "chỗ trống",
     "hint": "Xem nghĩa của từ cần điền (−{{points}} điểm)",
@@ -204,6 +250,7 @@
     "wrong": "Chưa đúng, bạn chọn “{{given}}”"
   },
   "level": {
+    "noWebgl": "Trình duyệt này chưa bật đồ hoạ 3D (WebGL) nên không chơi được trò này. Bạn thử trình duyệt khác hoặc chọn Đảo phiêu lưu nhé.",
     "pick": "Chọn màn chơi",
     "stars": "{{count}}/3 sao",
     "questions": "{{count}} câu hỏi",
@@ -238,7 +285,6 @@
     "help": "Phím ← → (hoặc vuốt màn hình) để đổi làn, phím 1–3 để vào thẳng làn. Né thiên thạch, bay qua cổng có đáp án đúng. Phím P để tạm dừng.",
     "left": "Sang trái",
     "right": "Sang phải",
-    "noWebgl": "Trình duyệt này chưa bật đồ hoạ 3D (WebGL) nên không chơi được trò này. Bạn thử trình duyệt khác hoặc chọn Đảo phiêu lưu nhé.",
     "world": {
       "neon": "Thành phố Neon",
       "candy": "Sa mạc Kẹo",
@@ -261,6 +307,92 @@
       "volcano": "Núi lửa"
     }
   },
+  "penalty": {
+    "mapTitle": "Bạn muốn đá ở sân nào?",
+    "help": "Bấm vào bia (hoặc phím 1–4) để chọn đáp án, rồi bấm Sút hoặc Space khi vạch trắng vào vùng xanh để được thêm điểm. Phím P để tạm dừng.",
+    "pickTarget": "Chọn bia có đáp án đúng",
+    "shoot": "Sút!",
+    "world": {
+      "village": "Sân làng",
+      "beach": "Bãi biển chiều",
+      "snow": "Sân tuyết",
+      "city": "Đêm thành phố",
+      "final": "Chung kết"
+    }
+  },
+  "ufo": {
+    "mapTitle": "Bảo vệ vùng trời nào đây?",
+    "help": "Rê chuột để ngắm, bấm vào UFO để bắn, hoặc dùng phím số (tính từ trái sang). Bắn đúng chiếc trước khi chúng áp sát. Phím P để tạm dừng.",
+    "tip": "Bấm vào UFO mang đáp án đúng",
+    "world": {
+      "farm": "Nông trại đêm",
+      "desert": "Sa mạc hoàng hôn",
+      "arctic": "Bắc Cực",
+      "jungle": "Rừng rậm",
+      "mars": "Sao Hoả"
+    }
+  },
+  "tower": {
+    "mapTitle": "Xây tháp ở đâu nào?",
+    "help": "Trả lời đúng để nhận khối, rồi bấm Thả khối hoặc Space khi khối nằm ngay trên đỉnh tháp. Trả lời sai thì khối sau bị nhỏ lại. Phím P để tạm dừng.",
+    "drop": "Thả khối",
+    "perfect": "Chuẩn không cần chỉnh! +{{points}} điểm",
+    "ok": "Đặt được rồi!",
+    "miss": "Trượt mất rồi, thả lại nhé",
+    "world": {
+      "candy": "Đảo Kẹo ngọt",
+      "sunset": "Hoàng hôn",
+      "ocean": "Biển xanh",
+      "aurora": "Cực quang",
+      "cosmos": "Vũ trụ"
+    }
+  },
+  "snake": {
+    "mapTitle": "Thả rắn vào khu vườn nào?",
+    "help": "Dùng phím mũi tên (hoặc vuốt màn hình) để lái rắn ăn các chữ cái theo đúng thứ tự của từ. Đừng đâm vào đá hay tự cắn đuôi; mức Khó còn không được chạm tường. Phím P để tạm dừng.",
+    "ask": "Đánh vần từ có nghĩa",
+    "slots": "Các chữ đã ăn",
+    "slips": "Còn được ăn nhầm {{count}} chữ",
+    "noSlips": "Ăn nhầm một chữ là tính sai",
+    "go": "Bấm phím mũi tên hoặc vuốt để bắt đầu",
+    "world": {
+      "garden": "Vườn hoa",
+      "sand": "Bãi cát",
+      "candy": "Xứ kẹo",
+      "ice": "Hồ băng",
+      "neon": "Đêm Neon"
+    }
+  },
+  "miner": {
+    "mapTitle": "Hôm nay đào mỏ nào?",
+    "help": "Bấm vào màn hình hoặc phím Space để thả móc. Gắp cục quặng có đáp án đúng trước khi hết giờ; đá rất nặng nên kéo lên chậm. Phím P để tạm dừng.",
+    "tip": "Bấm hoặc nhấn Space để thả móc",
+    "world": {
+      "gold": "Mỏ vàng",
+      "copper": "Hẻm núi Đồng",
+      "crystal": "Hang Pha lê",
+      "jade": "Rừng Ngọc",
+      "magma": "Lõi Dung nham"
+    }
+  },
+  "castle": {
+    "mapTitle": "Giữ toà thành nào?",
+    "help": "Mỗi con quái mang một nghĩa. Gõ đúng từ tiếng Anh là pháo tự bắn, mức Dễ thì bấm chọn đáp án (phím 1–4). Đừng để quái chạm cổng thành.",
+    "type": "Gõ từ tiếng Anh có nghĩa trong bong bóng",
+    "pick": "Từ nào nghĩa là “{{meaning}}”?",
+    "world": {
+      "meadow": "Thành Đồng cỏ",
+      "autumn": "Thành Mùa thu",
+      "frost": "Thành Băng giá",
+      "swamp": "Thành Đầm lầy",
+      "shadow": "Thành Bóng tối"
+    }
+  },
+  "difficulty": {
+    "easy": "Dễ",
+    "medium": "Vừa",
+    "hard": "Khó"
+  },
   "memory": {
     "title": "Tìm các cặp cùng nghĩa",
     "help": "Lật một thẻ EN và một thẻ VI. Nhớ vị trí để lật ít lần nhất.",
@@ -276,7 +408,7 @@
   "balloon": {
     "ask": "Bắn quả bóng có từ nghĩa là",
     "escaped": "Bóng bay mất rồi, từ này sẽ quay lại ở lượt sau",
-    "keys": "Bấm vào bóng hoặc dùng phím 1–4"
+    "keys": "Bấm vào bóng hoặc dùng phím số"
   },
   "hangman": {
     "title": "Đoán từ tiếng Anh có nghĩa",
@@ -287,7 +419,12 @@
   },
   "wordsearch": {
     "title": "Tìm từ tiếng Anh theo nghĩa",
-    "help": "Kéo từ chữ đầu tới chữ cuối, hoặc bấm vào hai đầu của từ. Từ nằm ngang, dọc hoặc chéo.",
+    "help": "Kéo từ chữ đầu tới chữ cuối, hoặc bấm vào hai đầu của từ.",
+    "directions": {
+      "easy": "Từ nằm ngang hoặc dọc.",
+      "medium": "Từ nằm ngang, dọc hoặc chéo.",
+      "hard": "Từ nằm mọi hướng, kể cả viết ngược."
+    },
     "board": "Bảng chữ cái",
     "progress": "Đã tìm {{done}}/{{total}}",
     "hint": "Gợi ý chữ đầu (−{{points}})",
@@ -301,7 +438,7 @@
     "empty": "Bấm các mảnh bên dưới theo đúng thứ tự",
     "chips": "Các mảnh câu",
     "hint": "Gợi ý mảnh tiếp theo (−{{points}})",
-    "almost": "Gần đúng rồi! Các mảnh đỏ đang sai chỗ, bấm để gỡ ra và thử lại một lần nữa.",
+    "almost": "Gần đúng rồi! Các mảnh đỏ đang sai chỗ, bấm để gỡ ra rồi thử lại. Còn {{count}} lần kiểm tra.",
     "wrong": "Câu đúng: {{sentence}}"
   },
   "feedback": {
@@ -322,6 +459,7 @@
     "scoreWithBest": "Điểm (kỷ lục cũ: {{best}})",
     "bestStreak": "Chuỗi đúng dài nhất",
     "time": "Thời gian",
+    "harder": "Thử mức {{level}}",
     "replayWrong": "Chơi lại {{count}} từ sai",
     "playAgain": "Chơi lại lượt này",
     "otherGame": "Chọn trò chơi khác",

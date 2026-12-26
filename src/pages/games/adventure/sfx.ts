@@ -12,6 +12,7 @@ const SOUNDS = {
   stomp: [[260, 0, 0.14, "triangle", 90]],
   spring: [[240, 0, 0.26, "sine", 900]],
   hurt: [[220, 0, 0.3, "sawtooth", 70]],
+  laser: [[1400, 0, 0.18, "sawtooth", 180]],
   swoosh: [[520, 0, 0.1, "sine", 760]],
   correct: [
     [659, 0, 0.1, "triangle"],

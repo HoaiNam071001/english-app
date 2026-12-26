@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils";
 import { Check } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useDifficulty } from "../difficulty";
 import { pop } from "../meta";
 import { speakWord } from "../speech";
 import { GameProps } from "../types";
@@ -9,18 +10,17 @@ import { useElapsed, useGameRun } from "../useGameRun";
 import { evenChunks, shortMeaning, shuffle } from "../utils";
 import { GameShell, StatPill, StreakPill, TimerPill } from "./GameShell";
 
-const ROUND_SIZE = 6;
 const POINTS = 100;
 const MISS_PENALTY = 15;
-/** Lật nhầm lần đầu là do chưa biết vị trí; từ lần này trở đi mới tính là chưa nhớ từ. */
-const MISSES_TO_FAIL = 3;
 
 export const MemoryGame = ({ words, onFinish, onExit }: GameProps) => {
   const { t } = useTranslation("games");
+  // Vài lần lật nhầm đầu là do chưa biết vị trí; quá tuning.memoryMisses mới tính là chưa nhớ từ
+  const { tuning } = useDifficulty();
   const run = useGameRun(onFinish);
   const { finish } = run;
   const elapsed = useElapsed(run.startedAt);
-  const [rounds] = useState(() => evenChunks(shuffle(words), ROUND_SIZE));
+  const [rounds] = useState(() => evenChunks(shuffle(words), tuning.pairs));
   const [round, setRound] = useState(0);
   const [open, setOpen] = useState<string[]>([]);
   const [matched, setMatched] = useState<string[]>([]);
@@ -69,7 +69,7 @@ export const MemoryGame = ({ words, onFinish, onExit }: GameProps) => {
     const miss = misses.current.get(en.id!);
     if (en.id === vi.id) {
       const count = miss?.count ?? 0;
-      run.answer(en.id!, count < MISSES_TO_FAIL, Math.max(40, POINTS - count * MISS_PENALTY), miss?.given);
+      run.answer(en.id!, count < tuning.memoryMisses, Math.max(40, POINTS - count * MISS_PENALTY), miss?.given);
       setMatched((m) => [...m, en.id!]);
       setOpen([]);
       if (card.side === "vi") void speakWord(en);

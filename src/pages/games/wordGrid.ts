@@ -1,3 +1,4 @@
+import { Difficulty } from "./difficulty";
 import { shuffle } from "./utils";
 
 export interface WordGrid {
@@ -8,16 +9,16 @@ export interface WordGrid {
   placed: number[][];
 }
 
-const MIN_SIZE = 8;
+const MIN_SIZE: Record<Difficulty, number> = { easy: 8, medium: 8, hard: 11 };
 const TRIES_PER_SIZE = 40;
-/** Ngang, dọc, chéo xuống: đều đọc xuôi để tập trung vào mặt chữ. */
-const DIRECTIONS = [
-  [0, 1],
-  [1, 0],
-  [1, 1],
-];
+/** Hướng đọc [hàng, cột]: Dễ chỉ ngang + dọc, Vừa thêm chéo xuống, Khó thêm chéo lên và viết ngược. */
+const DIRECTIONS: Record<Difficulty, number[][]> = {
+  easy: [[0, 1], [1, 0]],
+  medium: [[0, 1], [1, 0], [1, 1]],
+  hard: [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0]],
+};
 
-const tryPlace = (words: string[], size: number): Omit<WordGrid, "size"> | null => {
+const tryPlace = (words: string[], size: number, directions: number[][]): Omit<WordGrid, "size"> | null => {
   const cells: string[] = Array(size * size).fill("");
   const placed: number[][] = Array(words.length);
   const longestFirst = words.map((_, i) => i).sort((a, b) => words[b].length - words[a].length);
@@ -25,9 +26,12 @@ const tryPlace = (words: string[], size: number): Omit<WordGrid, "size"> | null 
   for (const wi of longestFirst) {
     const word = words[wi];
     const spots: number[][] = [];
-    for (const [dr, dc] of DIRECTIONS) {
-      for (let r = 0; r + dr * (word.length - 1) < size; r++) {
-        for (let c = 0; c + dc * (word.length - 1) < size; c++) {
+    for (const [dr, dc] of directions) {
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const endRow = r + dr * (word.length - 1);
+          const endCol = c + dc * (word.length - 1);
+          if (endRow < 0 || endRow >= size || endCol < 0 || endCol >= size) continue;
           const path = [...word].map((_, k) => (r + dr * k) * size + c + dc * k);
           if (path.every((cell, k) => !cells[cell] || cells[cell] === word[k])) spots.push(path);
         }
@@ -42,10 +46,10 @@ const tryPlace = (words: string[], size: number): Omit<WordGrid, "size"> | null 
 };
 
 /** Giấu các từ (chỉ gồm a–z) vào bảng chữ; bảng tự nới rộng nếu không xếp vừa. */
-export const buildWordGrid = (words: string[]): WordGrid => {
-  for (let size = Math.max(MIN_SIZE, ...words.map((w) => w.length)); ; size++) {
+export const buildWordGrid = (words: string[], difficulty: Difficulty = "medium"): WordGrid => {
+  for (let size = Math.max(MIN_SIZE[difficulty], ...words.map((w) => w.length)); ; size++) {
     for (let i = 0; i < TRIES_PER_SIZE; i++) {
-      const grid = tryPlace(words, size);
+      const grid = tryPlace(words, size, DIRECTIONS[difficulty]);
       if (!grid) continue;
       const fill = "abcdefghijklmnopqrstuvwxyz";
       return {

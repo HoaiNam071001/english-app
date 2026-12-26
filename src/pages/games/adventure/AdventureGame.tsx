@@ -5,13 +5,15 @@ import { Heart, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { ComponentType, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { GameShell, StatPill, StreakPill } from "../components/GameShell";
+import { useDifficulty } from "../difficulty";
 import { GameId, GameProps } from "../types";
 import { useGameRun } from "../useGameRun";
+import { isPlainKey } from "../utils";
 import { LevelEnd } from "./LevelEnd";
 import { LevelCard, LevelMap } from "./LevelMap";
 import { createDeck, starsFor } from "./questions";
 import { isMuted, setMuted, sfx } from "./sfx";
-import { MAX_LIVES, StageProps } from "./types";
+import { StageProps } from "./types";
 import { useLevels } from "./useLevels";
 
 const POINTS = 100;
@@ -43,6 +45,7 @@ export const AdventureGame = ({
   onExit,
 }: AdventureGameProps) => {
   const { t } = useTranslation("games");
+  const { tuning } = useDifficulty();
   const run = useGameRun(onFinish);
   const { stars, saveStars, isUnlocked } = useLevels(gameId);
   const [deck] = useState(() => createDeck(words));
@@ -61,7 +64,7 @@ export const AdventureGame = ({
     const pause = () => setPaused(true);
     const onVisibility = () => document.hidden && pause();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key.toLowerCase() === "p" && !e.metaKey && !e.ctrlKey) setPaused((p) => !p);
+      if (e.key.toLowerCase() === "p" && isPlainKey(e)) setPaused((p) => !p);
     };
     window.addEventListener("blur", pause);
     document.addEventListener("visibilitychange", onVisibility);
@@ -88,7 +91,7 @@ export const AdventureGame = ({
     setState((s) => ({
       level,
       attempt: (s?.attempt ?? 0) + 1,
-      lives: MAX_LIVES,
+      lives: tuning.lives,
       answered: 0,
       missed: [],
       end: null,
@@ -114,7 +117,7 @@ export const AdventureGame = ({
     if (delta < 0 && state.lives === 1) sfx("lose");
     setState((s) => {
       if (!s || s.end) return s;
-      const lives = Math.min(MAX_LIVES, s.lives + delta);
+      const lives = Math.min(tuning.lives, s.lives + delta);
       return { ...s, lives, end: lives <= 0 ? "lost" : null };
     });
   };
@@ -179,7 +182,7 @@ export const AdventureGame = ({
       right={
         <>
           <StatPill tone="danger">
-            {Array.from({ length: MAX_LIVES }, (_, i) => (
+            {Array.from({ length: tuning.lives }, (_, i) => (
               <Heart key={i} className={cn(i < state.lives ? "fill-current" : "opacity-30")} />
             ))}
             <span className="sr-only">{t("challenge.lives", { count: state.lives })}</span>

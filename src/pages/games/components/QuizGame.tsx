@@ -4,6 +4,7 @@ import { VocabularyItem } from "@/types";
 import { Heart } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useDifficulty } from "../difficulty";
 import { ANSWER_STATE, pop } from "../meta";
 import { GameAnswer, GameProps } from "../types";
 import { speakWord } from "../speech";
@@ -27,7 +28,6 @@ import {
 type QuizMode = "en" | "vi" | "img";
 
 const CHALLENGE_MS = 60_000;
-const CHALLENGE_LIVES = 3;
 
 interface Question {
   word: VocabularyItem;
@@ -39,11 +39,12 @@ const makeQuestion = (
   word: VocabularyItem,
   mode: QuizMode,
   pool: VocabularyItem[],
+  optionCount: number,
 ): Question => {
   const m: QuizMode = mode === "img" && !word.imageUrl ? "en" : mode;
   const label = (w: VocabularyItem) =>
     m === "vi" ? w.text : shortMeaning(w.meaning);
-  const options = shuffle([word, ...pickDistractors(word, pool, 3, label)]).map(
+  const options = shuffle([word, ...pickDistractors(word, pool, optionCount - 1, label)]).map(
     (w) => ({ id: w.id!, label: label(w) }),
   );
   return { word, mode: m, options };
@@ -57,6 +58,7 @@ export const QuizGame = ({
   challenge = false,
 }: GameProps & { challenge?: boolean }) => {
   const { t } = useTranslation("games");
+  const { tuning } = useDifficulty();
   const hasImages = words.some((w) => w.imageUrl);
   const [mode, setMode] = useState<QuizMode>("en");
   const [queue, setQueue] = useState(() => shuffle(words));
@@ -64,7 +66,7 @@ export const QuizGame = ({
   const [picked, setPicked] = useState<string | null>(null);
   const [streak, setStreak] = useState(0);
   const [score, setScore] = useState(0);
-  const [lives, setLives] = useState(CHALLENGE_LIVES);
+  const [lives, setLives] = useState(tuning.lives);
   const [startedAt] = useState(() => Date.now());
   const [now, setNow] = useState(startedAt);
   /** Hạt giống để thử thách đổi chiều hỏi theo từng câu mà vẫn giữ render thuần. */
@@ -82,8 +84,8 @@ export const QuizGame = ({
           (index * 2 + seed) % 3
         ]
       : mode;
-    return makeQuestion(word, m, pool);
-  }, [word, index, seed, mode, pool, challenge]);
+    return makeQuestion(word, m, pool, tuning.options);
+  }, [word, index, seed, mode, pool, challenge, tuning.options]);
 
   const finish = useCallback(() => {
     if (finished.current) return;
@@ -204,7 +206,7 @@ export const QuizGame = ({
         <>
           {challenge ? (
             <StatPill tone="danger">
-              {Array.from({ length: CHALLENGE_LIVES }).map((_, i) => (
+              {Array.from({ length: tuning.lives }).map((_, i) => (
                 <Heart
                   key={i}
                   className={cn(i < lives ? "fill-current" : "opacity-30")}
@@ -293,7 +295,7 @@ export const QuizGame = ({
               disabled={!!picked}
               onClick={() => answer(o.id)}
               className={cn(
-                "flex items-center gap-3.5 min-h-16 px-4 py-3 rounded-xl border-2 text-left text-base font-medium cursor-pointer disabled:cursor-default transition-colors motion-reduce:transition-none",
+                "flex items-center gap-3.5 min-h-16 sm:last:odd:col-span-2 px-4 py-3 rounded-xl border-2 text-left text-base font-medium cursor-pointer disabled:cursor-default transition-colors motion-reduce:transition-none",
                 isRight
                   ? ANSWER_STATE.correct
                   : isWrong

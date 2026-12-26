@@ -1,8 +1,10 @@
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { VocabularyItem } from "@/types";
-import { RotateCcw } from "lucide-react";
+import { RotateCcw, TrendingUp } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { DIFFICULTIES, Difficulty, DIFFICULTY_STYLE } from "../difficulty";
 import { gameVars } from "../meta";
 import { LEARNED_AFTER_GAMES } from "../useGameStats";
 import { GameOutcome, GameStats } from "../types";
@@ -17,6 +19,7 @@ interface GameResultProps {
   stats: GameStats;
   prevBest: number;
   onReplay: (words: VocabularyItem[]) => void;
+  onHarder: (difficulty: Difficulty) => void;
   onBack: () => void;
   onMarkLearned: (ids: string[]) => Promise<void>;
 }
@@ -30,6 +33,7 @@ export const GameResult = ({
   stats,
   prevBest,
   onReplay,
+  onHarder,
   onBack,
   onMarkLearned,
 }: GameResultProps) => {
@@ -72,6 +76,8 @@ export const GameResult = ({
   const [savedIds, setSavedIds] = useState<string[]>([]);
   const toMark = learnable.filter((w) => !unchecked.includes(w.id!) && !savedIds.includes(w.id!));
 
+  const harder =
+    total > 0 && pct >= 80 ? DIFFICULTIES[DIFFICULTIES.indexOf(outcome.difficulty) + 1] : undefined;
   const isRecord = outcome.score > 0 && outcome.score > prevBest;
   const headline =
     pct === 100 ? t("result.perfect") : pct >= 80 ? t("result.great") : pct >= 50 ? t("result.good") : t("result.keepGoing");
@@ -130,6 +136,9 @@ export const GameResult = ({
                 <GameArt id={outcome.gameId} className="block w-full" />
               </span>
               {t(`game.${outcome.gameId}.name`)}
+              <span className={cn("rounded-full px-2.5 py-0.5 text-xs text-white", DIFFICULTY_STYLE[outcome.difficulty])}>
+                {t(`difficulty.${outcome.difficulty}`)}
+              </span>
             </div>
             <h1 className="text-3xl font-bold">
               {headline}
@@ -161,7 +170,13 @@ export const GameResult = ({
               {t("result.replayWrong", { count: wrong.length })}
             </Button>
           )}
-          <Button size="lg" variant={wrong.length ? "outline" : "default"} onClick={() => onReplay(words)}>
+          {harder && (
+            <Button size="lg" className={cn("text-white", DIFFICULTY_STYLE[harder])} onClick={() => onHarder(harder)}>
+              <TrendingUp />
+              {t("result.harder", { level: t(`difficulty.${harder}`) })}
+            </Button>
+          )}
+          <Button size="lg" variant={wrong.length || harder ? "outline" : "default"} onClick={() => onReplay(words)}>
             {t("result.playAgain")}
           </Button>
           <Button size="lg" variant="outline" onClick={onBack}>

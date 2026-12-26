@@ -5,6 +5,7 @@ import { playAudio } from "@/utils/audio";
 import { Lightbulb } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useDifficulty } from "../difficulty";
 import { pop } from "../meta";
 import { GameProps } from "../types";
 import { useGameRun } from "../useGameRun";
@@ -13,11 +14,10 @@ import { AnswerFeedback, GameShell, StatPill, StreakPill } from "./GameShell";
 
 const POINTS = 120;
 const HINT_PENALTY = 15;
-/** Lần kiểm tra sai đầu tiên chỉ nhắc; sai tới lần này thì câu tính là sai. */
-const CHECKS_TO_FAIL = 2;
 
 export const SentenceGame = ({ words, onFinish, onExit }: GameProps) => {
   const { t } = useTranslation("games");
+  const { tuning } = useDifficulty();
   const run = useGameRun(onFinish);
   const { answer, finish } = run;
   const [queue] = useState(() => shuffle(words));
@@ -31,7 +31,14 @@ export const SentenceGame = ({ words, onFinish, onExit }: GameProps) => {
 
   const word: VocabularyItem = queue[index];
   const tokens = useMemo(() => sentenceTokens(word) ?? [], [word]);
-  const chips = useMemo(() => shuffle(tokens), [tokens]);
+  const chips = useMemo(() => {
+    // Mức Khó: lẫn thêm vài mảnh của câu khác
+    const others = queue
+      .filter((w) => w !== word)
+      .flatMap((w) => sentenceTokens(w) ?? [])
+      .filter((c) => !tokens.includes(c));
+    return shuffle([...tokens, ...shuffle(others).slice(0, tuning.decoys)]);
+  }, [tokens, queue, word, tuning.decoys]);
   const full = placed.length === tokens.length;
   const built = placed.map((i) => chips[i]);
   const points = Math.max(30, POINTS - hints * HINT_PENALTY);
@@ -53,10 +60,10 @@ export const SentenceGame = ({ words, onFinish, onExit }: GameProps) => {
   const check = useCallback(() => {
     if (!full || result !== null) return;
     if (chips.length && placed.every((c, i) => chips[c] === tokens[i])) return settle(true);
-    if (failedChecks + 1 >= CHECKS_TO_FAIL) return settle(false, placed.map((c) => chips[c]).join(" "));
+    if (failedChecks + 1 >= tuning.sentenceChecks) return settle(false, placed.map((c) => chips[c]).join(" "));
     setFailedChecks(failedChecks + 1);
     setChecked(true);
-  }, [full, result, placed, chips, tokens, failedChecks, settle]);
+  }, [full, result, placed, chips, tokens, failedChecks, settle, tuning.sentenceChecks]);
 
   const next = useCallback(() => {
     if (index + 1 >= queue.length) return finish();
@@ -155,7 +162,7 @@ export const SentenceGame = ({ words, onFinish, onExit }: GameProps) => {
 
       {checked && (
         <p role="status" className="text-center text-sm font-semibold text-red-700 dark:text-red-300">
-          {t("sentence.almost")}
+          {t("sentence.almost", { count: tuning.sentenceChecks - failedChecks })}
         </p>
       )}
 
@@ -168,7 +175,7 @@ export const SentenceGame = ({ words, onFinish, onExit }: GameProps) => {
                 <button
                   key={i}
                   type="button"
-                  disabled={used}
+                  disabled={used || full}
                   onClick={() => place([...placed, i])}
                   className={cn(
                     chipClass,

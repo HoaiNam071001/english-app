@@ -10,12 +10,6 @@ export const shuffle = <T,>(arr: readonly T[]): T[] => {
   return a;
 };
 
-export const chunk = <T,>(arr: readonly T[], size: number): T[][] => {
-  const out: T[][] = [];
-  for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
-  return out;
-};
-
 /** Chia đều thành các nhóm tối đa `max` phần tử, tránh nhóm cuối chỉ còn 1–2 từ (7 → 4 + 3). */
 export const evenChunks = <T,>(arr: readonly T[], max: number): T[][] => {
   const groups = Math.ceil(arr.length / max);

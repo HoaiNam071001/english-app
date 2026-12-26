@@ -2,11 +2,12 @@ import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/constants";
 import { cn } from "@/lib/utils";
 import { TopicItem, VocabularyItem } from "@/types";
-import { Check, Flame, RotateCcw } from "lucide-react";
+import { Check, Flame, RotateCcw, Trophy } from "lucide-react";
 import moment from "moment";
 import { ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import { DIFFICULTIES, Difficulty, DIFFICULTY_STYLE, recordKey } from "../difficulty";
 import { GAMES, GameMeta, gameVars } from "../meta";
 import { GameId, GameSkill, GameStats } from "../types";
 import { shortMeaning } from "../utils";
@@ -20,7 +21,7 @@ export interface GameSettings {
 
 export const ALL_TOPICS = "all";
 const COUNTS = [10, 20, 30];
-const SKILLS: (GameSkill | "all")[] = ["all", "adventure", "meaning", "spelling", "context", "speed"];
+const SKILLS: (GameSkill | "all")[] = ["all", "3d", "2d", "meaning", "spelling", "context", "speed"];
 
 interface GameHubProps {
   topics: TopicItem[];
@@ -32,7 +33,7 @@ interface GameHubProps {
   poolSize: number;
   weakWords: VocabularyItem[];
   stats: GameStats;
-  onStart: (id: GameId, words?: VocabularyItem[]) => void;
+  onStart: (id: GameId, difficulty: Difficulty, words?: VocabularyItem[]) => void;
 }
 
 const Chip = ({
@@ -206,9 +207,9 @@ export const GameHub = ({
             {GAMES.filter((g) => skill === "all" || g.skill === skill).map((g) => {
               const Icon = g.icon;
               const a = availability(g);
-              const best = stats.best[g.id];
-              // Trò phiêu lưu là thẻ lớn: 2 thẻ một hàng, các trò còn lại 3 thẻ một hàng
-              const big = g.skill === "adventure";
+              const dimension = g.skill === "3d" || g.skill === "2d" ? g.skill : null;
+              // Hai trò lớn nhất chiếm nửa hàng mỗi trò, các trò còn lại 3 thẻ một hàng
+              const big = skill === "all" && (g.id === "space" || g.id === "island");
               return (
                 <article
                   key={g.id}
@@ -220,14 +221,9 @@ export const GameHub = ({
                 >
                   <div className={cn("game-gradient relative flex justify-center", big ? "h-48" : "h-32")}>
                     <GameArt id={g.id} className="h-full py-2" />
-                    {big && (
+                    {dimension && (
                       <span className="absolute top-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs font-bold text-white">
-                        {t(`hub.badge.${g.id}`)}
-                      </span>
-                    )}
-                    {!!best && (
-                      <span className="absolute top-3 right-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">
-                        {t("hub.best", { count: best })}
+                        {t(`hub.badge.${dimension}`)}
                       </span>
                     )}
                   </div>
@@ -249,7 +245,7 @@ export const GameHub = ({
                         </span>
                       ))}
                     </div>
-                    <div className="mt-auto flex items-center justify-between gap-3 pt-1">
+                    <div className="mt-auto flex flex-col gap-2.5 pt-1">
                       <span
                         className={cn(
                           "text-xs",
@@ -262,9 +258,33 @@ export const GameHub = ({
                       >
                         {a.note}
                       </span>
-                      <Button size="lg" className="game-solid" disabled={a.blocked} onClick={() => onStart(g.id)}>
-                        {t("hub.play")}
-                      </Button>
+                      <div role="group" aria-label={t("hub.playLabel", { name: t(`game.${g.id}.name`) })} className="grid grid-cols-3 gap-2">
+                        {DIFFICULTIES.map((d) => {
+                          const best = stats.best[recordKey(g.id, d)];
+                          return (
+                            <button
+                              key={d}
+                              type="button"
+                              data-difficulty={d}
+                              disabled={a.blocked}
+                              onClick={() => onStart(g.id, d)}
+                              className={cn(
+                                "flex min-h-12 cursor-pointer flex-col items-center justify-center rounded-xl px-1 py-1.5 text-white transition-colors motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-40",
+                                DIFFICULTY_STYLE[d],
+                              )}
+                            >
+                              <span className="text-[15px] font-bold">{t(`difficulty.${d}`)}</span>
+                              {!!best && (
+                                <span className="flex items-center gap-1 text-xs font-medium tabular-nums">
+                                  <Trophy className="size-3" aria-hidden="true" />
+                                  <span className="sr-only">{t("hub.best")}</span>
+                                  {best.toLocaleString()}
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -300,7 +320,7 @@ export const GameHub = ({
           <Button
             size="lg"
             disabled={poolSize < 4}
-            onClick={() => onStart("quiz", weakWords.slice(0, 20))}
+            onClick={() => onStart("quiz", "medium", weakWords.slice(0, 20))}
           >
             {t("hub.reviewNow", { count: Math.min(weakWords.length, 20) })}
           </Button>

@@ -2,6 +2,7 @@ import { STORAGE_KEY } from "@/constants";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import moment from "moment";
 import { useCallback, useEffect, useState } from "react";
+import { recordKey } from "./difficulty";
 import { GameId, GameOutcome, GameStats } from "./types";
 
 const today = () => moment().format("YYYY-MM-DD");
@@ -74,8 +75,9 @@ export const useGameStats = (userId: string) => {
         }
       });
 
-      const prevBest = prev.best[outcome.gameId] ?? 0;
-      if (outcome.score > prevBest) next.best[outcome.gameId] = outcome.score;
+      const bestKey = recordKey(outcome.gameId, outcome.difficulty);
+      const prevBest = prev.best[bestKey] ?? 0;
+      if (outcome.score > prevBest) next.best[bestKey] = outcome.score;
 
       setStorage(key, next);
       setStats(next);

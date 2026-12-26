@@ -5,6 +5,7 @@ import { Clock, Flame, Volume2, X } from "lucide-react";
 import { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { gameVars, getGameMeta, pop } from "../meta";
+import { DIFFICULTY_STYLE, useDifficulty } from "../difficulty";
 import { GameId } from "../types";
 import { speakWord } from "../speech";
 import { formatDuration, phoneticText, shortMeaning } from "../utils";
@@ -35,6 +36,7 @@ export const GameShell = ({
   children,
 }: GameShellProps) => {
   const { t } = useTranslation("games");
+  const { difficulty } = useDifficulty();
   const meta = getGameMeta(gameId);
   const Icon = meta.icon;
   const pct = total ? Math.round(((current ?? 0) / total) * 100) : 0;
@@ -56,8 +58,16 @@ export const GameShell = ({
               <Icon className="size-5" />
             </div>
             <div>
-              <div className="text-base font-semibold leading-5">
+              <div className="flex items-center gap-2 text-base font-semibold leading-5">
                 {t(`game.${gameId}.name`)}
+                <span
+                  className={cn(
+                    "pointer-events-none rounded-full px-2 text-[11px] font-bold text-white",
+                    DIFFICULTY_STYLE[difficulty],
+                  )}
+                >
+                  {t(`difficulty.${difficulty}`)}
+                </span>
               </div>
               {subtitle && (
                 <div className="text-xs text-muted-foreground">{subtitle}</div>

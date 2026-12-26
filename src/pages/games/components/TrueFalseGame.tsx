@@ -4,12 +4,16 @@ import { VocabularyItem } from "@/types";
 import { Check, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { TimerBar } from "../adventure/TimerBar";
+import { useDifficulty } from "../difficulty";
 import { GameProps } from "../types";
 import { useElapsed, useGameRun } from "../useGameRun";
 import { isPlainKey, phoneticText, pickDistractors, shortMeaning, shuffle } from "../utils";
 import { AnswerFeedback, GameShell, SpeakButton, StatPill, StreakPill, TimerPill } from "./GameShell";
 
 const POINTS = 60;
+/** Mức Khó: phải trả lời trong chừng này giây. */
+const HARD_SECONDS = 5;
 
 interface Statement {
   word: VocabularyItem;
@@ -27,6 +31,7 @@ const makeStatements = (words: VocabularyItem[], pool: VocabularyItem[]): Statem
 
 export const TrueFalseGame = ({ words, pool, onFinish, onExit }: GameProps) => {
   const { t } = useTranslation("games");
+  const { difficulty } = useDifficulty();
   const run = useGameRun(onFinish);
   const { answer, finish } = run;
   const elapsed = useElapsed(run.startedAt);
@@ -91,6 +96,9 @@ export const TrueFalseGame = ({ words, pool, onFinish, onExit }: GameProps) => {
       }
     >
       <h1 className="text-center text-2xl font-bold">{t("truefalse.title")}</h1>
+      {difficulty === "hard" && (
+        <TimerBar key={index} seconds={HARD_SECONDS} paused={answered} onEnd={() => choose(!isTrue)} />
+      )}
       <section
         key={index}
         aria-label={t("shell.questionLabel")}

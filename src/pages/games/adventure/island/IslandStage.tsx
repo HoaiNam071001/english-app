@@ -4,9 +4,11 @@ import { ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
 import { ReactNode, useEffect, useEffectEvent, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AnswerFeedback, KeyHint } from "../../components/GameShell";
+import { useDifficulty } from "../../difficulty";
 import { ANSWER_STATE, pop } from "../../meta";
 import { speakWord } from "../../speech";
 import { isPlainKey } from "../../utils";
+import { prefersCalm, useCanvasLoop } from "../canvas";
 import { AskPrompt } from "../AskPrompt";
 import { Ask, makeAsk } from "../questions";
 import { sfx } from "../sfx";
@@ -15,7 +17,6 @@ import { drawIsland } from "./draw";
 import { IslandEngine } from "./engine";
 import { ISLAND_WORLDS } from "./levels";
 
-const OPTIONS = 4;
 const MOVE_KEYS: Record<string, "left" | "right" | "jump"> = {
   arrowleft: "left",
   a: "left",
@@ -65,15 +66,15 @@ export const IslandStage = ({
   onComplete,
 }: StageProps) => {
   const { t } = useTranslation("games");
+  const { tuning } = useDifficulty();
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<IslandEngine | null>(null);
-  const pausedRef = useRef(paused);
   const [ask, setAsk] = useState<{ q: Ask; boss: boolean } | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
 
   const openAsk = useEffectEvent((boss: boolean) => {
     if (dead) return;
-    const q = makeAsk(deck.next(), pool, OPTIONS);
+    const q = makeAsk(deck.next(), pool, tuning.stageOptions);
     setPicked(null);
     setAsk({ q, boss });
     if (q.kind === "listen") void speakWord(q.word);
@@ -84,10 +85,8 @@ export const IslandStage = ({
   const win = useEffectEvent(() => onComplete());
 
   useEffect(() => {
-    const el = canvas.current!;
-    const ctx = el.getContext("2d")!;
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const e = new IslandEngine(ISLAND_WORLDS[level], {
+    const world = ISLAND_WORLDS[level];
+    const e = new IslandEngine({ ...world, slimeSpeed: world.slimeSpeed * tuning.speed }, {
       onGate: () => openAsk(false),
       onBossTurn: () => openAsk(true),
       onHurt: () => hurt(),
@@ -97,33 +96,20 @@ export const IslandStage = ({
       onSound: sfx,
     });
     engine.current = e;
-
-    const resize = () => {
-      const ratio = Math.min(window.devicePixelRatio, 2);
-      el.width = Math.round(el.clientWidth * ratio);
-      el.height = Math.round(el.clientHeight * ratio);
-    };
-    const observer = new ResizeObserver(resize);
-    observer.observe(el);
-    resize();
-
-    let last = performance.now();
-    let raf = requestAnimationFrame(function frame(now) {
-      raf = requestAnimationFrame(frame);
-      const dt = Math.min((now - last) / 1000, 0.05);
-      last = now;
-      if (!pausedRef.current) e.update(dt);
-      if (el.width && el.height) drawIsland(ctx, e, el.width, el.height, dt, calm);
-    });
     return () => {
-      cancelAnimationFrame(raf);
-      observer.disconnect();
       engine.current = null;
     };
-  }, [level]);
+  }, [level, tuning.speed]);
+
+  const [calm] = useState(prefersCalm);
+  useCanvasLoop(canvas, (c, w, h, dt) => {
+    const e = engine.current;
+    if (!e) return;
+    if (!paused) e.update(dt);
+    drawIsland(c, e, w, h, dt, calm);
+  });
 
   useEffect(() => {
-    pausedRef.current = paused;
     if (paused) engine.current?.resetInput();
   }, [paused]);
   useEffect(() => {
@@ -228,7 +214,7 @@ export const IslandStage = ({
                       disabled={!!picked}
                       onClick={() => choose(o.id)}
                       className={cn(
-                        "flex min-h-12 items-center gap-2.5 rounded-xl border-2 px-3 py-2 text-left font-semibold cursor-pointer disabled:cursor-default",
+                        "flex min-h-12 items-center gap-2.5 last:odd:col-span-2 rounded-xl border-2 px-3 py-2 text-left font-semibold cursor-pointer disabled:cursor-default",
                         isRight
                           ? ANSWER_STATE.correct
                           : isWrong

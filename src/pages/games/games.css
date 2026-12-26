@@ -47,6 +47,17 @@
     animation-play-state: paused;
   }
 
+  .game-timer {
+    animation: game-timer var(--time, 5s) linear both;
+  }
+  .game-timer[data-paused="true"] {
+    animation-play-state: paused;
+  }
+
+  .power-marker {
+    animation: power-marker 1.15s ease-in-out infinite alternate;
+  }
+
   .confetti-piece {
     animation: confetti-fall var(--fall, 2.6s) cubic-bezier(0.3, 0.4, 0.6, 1) var(--delay, 0s) both;
   }
@@ -79,6 +90,21 @@
   }
   to {
     transform: translateY(-46%);
+  }
+}
+
+@keyframes game-timer {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes power-marker {
+  from {
+    left: 0;
+  }
+  to {
+    left: calc(100% - 0.625rem);
   }
 }
 

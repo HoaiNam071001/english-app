@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { Lightbulb } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useDifficulty } from "../difficulty";
 import { ANSWER_STATE, pop } from "../meta";
 import { GameAnswer, GameProps } from "../types";
 import { findBlank, isPlainKey, pickDistractors, shortMeaning, shuffle } from "../utils";
@@ -13,6 +14,7 @@ const HINT_PENALTY = 5;
 
 export const FillBlankGame = ({ words, pool, onFinish, onExit }: GameProps) => {
   const { t } = useTranslation("games");
+  const { tuning } = useDifficulty();
   const [queue] = useState(() => shuffle(words));
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
@@ -30,12 +32,12 @@ export const FillBlankGame = ({ words, pool, onFinish, onExit }: GameProps) => {
   const options = useMemo(
     () =>
       word
-        ? shuffle([word, ...pickDistractors(word, pool, 3, (w) => w.text)]).map((w) => ({
+        ? shuffle([word, ...pickDistractors(word, pool, tuning.options - 1, (w) => w.text)]).map((w) => ({
             id: w.id!,
             label: w.text,
           }))
         : [],
-    [word, pool],
+    [word, pool, tuning.options],
   );
 
   const correct = !!picked && picked === word?.id;
@@ -163,7 +165,7 @@ export const FillBlankGame = ({ words, pool, onFinish, onExit }: GameProps) => {
         )}
       </section>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-[repeat(auto-fit,minmax(11rem,1fr))] gap-3">
         {options.map((o, i) => {
           const isRight = !!picked && o.id === word.id;
           const isWrong = !!picked && o.id === picked && !correct;

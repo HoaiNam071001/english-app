@@ -2,17 +2,18 @@ import { cn } from "@/lib/utils";
 import { Check } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useDifficulty } from "../difficulty";
 import { ANSWER_STATE, pop } from "../meta";
 import { GameProps } from "../types";
-import { chunk, shortMeaning, shuffle } from "../utils";
+import { evenChunks, shortMeaning, shuffle } from "../utils";
 import { GameShell, StatPill, TimerPill } from "./GameShell";
 
-const ROUND_SIZE = 6;
-const RIGHT_KEYS = "ABCDEF";
+const RIGHT_KEYS = "ABCDEFGH";
 
 export const MatchGame = ({ words, onFinish, onExit }: GameProps) => {
   const { t } = useTranslation("games");
-  const rounds = useMemo(() => chunk(shuffle(words), ROUND_SIZE), [words]);
+  const { tuning } = useDifficulty();
+  const rounds = useMemo(() => evenChunks(shuffle(words), tuning.pairs), [words, tuning.pairs]);
   const [round, setRound] = useState(0);
   const [left, setLeft] = useState<string | null>(null);
   const [right, setRight] = useState<string | null>(null);

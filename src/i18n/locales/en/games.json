@@ -14,98 +14,140 @@
   "game": {
     "space": {
       "name": "Word Starship",
-      "meta": "3D · 5 planets · 3 lives",
+      "meta": "5 planets · asteroid dodging",
       "desc": "Fly your ship past asteroids, grab gems, then dive through the gate with the right answer. Every planet is faster and tougher.",
       "tags": ["Reflexes", "Listening", "Context"],
       "needs": "Needs at least 4 words with a meaning"
     },
     "island": {
       "name": "Adventure Island",
-      "meta": "2D · 5 islands · boss fights",
+      "meta": "5 islands · boss fights",
       "desc": "Run and jump with a little fox, stomp slimes and grab coins. Answer questions to open gates and beat the Slime King.",
       "tags": ["Explore", "All question types"],
       "needs": "Needs at least 4 words with a meaning"
     },
+    "penalty": {
+      "name": "Penalty kick",
+      "meta": "5 stadiums · goalkeeper",
+      "desc": "Pick the target with the right answer, then time the power bar and shoot. Get it right and the keeper dives the wrong way.",
+      "tags": ["Football", "Timing"],
+      "needs": "Needs at least 4 words with a meaning"
+    },
+    "ufo": {
+      "name": "UFO hunt",
+      "meta": "5 skies · laser gun",
+      "desc": "Saucers carrying answers are closing in on the farm. Aim and shoot the right one in time; hit the wrong one and it fires back.",
+      "tags": ["Aiming", "Reflexes"],
+      "needs": "Needs at least 4 words with a meaning"
+    },
+    "tower": {
+      "name": "Tower builder",
+      "meta": "5 lands · stacking",
+      "desc": "Each right answer earns a sliding block. Drop it dead centre to build high; whatever hangs over gets cut off.",
+      "tags": ["Precision", "All question types"],
+      "needs": "Needs at least 4 words with a meaning"
+    },
+    "snake": {
+      "name": "Word snake",
+      "meta": "5 gardens · spelling",
+      "desc": "Read the meaning and steer the snake to eat the letters of the English word in order. Avoid decoys, rocks and your own tail.",
+      "tags": ["Spelling", "Reflexes"],
+      "needs": "Needs at least 4 words of 3–18 letters"
+    },
+    "miner": {
+      "name": "Gold miner",
+      "meta": "5 mines · swinging claw",
+      "desc": "The claw swings back and forth: drop it at the right moment to grab the nugget with the answer. Gems give bonus points, rocks are slow.",
+      "tags": ["Timing", "Listening"],
+      "needs": "Needs at least 4 words with a meaning"
+    },
+    "castle": {
+      "name": "Castle defence",
+      "meta": "5 castles · typing",
+      "desc": "Monsters carrying Vietnamese meanings march on your gate. Type the English word to fire the cannon; on Easy, pick the answer.",
+      "tags": ["Typing", "Recall"],
+      "needs": "Needs at least 4 words of 3–18 letters"
+    },
     "balloon": {
       "name": "Balloon pop",
-      "meta": "Medium · about 3 min",
-      "desc": "Four balloons rise with four words. Pop the right one before it floats away; streaks make them faster.",
+      "meta": "About 3 min",
+      "desc": "Balloons rise, each carrying a word. Pop the right one before it floats away; streaks make them faster.",
       "tags": ["Reflexes", "Recall"],
       "needs": "Needs at least 1 word with a meaning"
     },
     "memory": {
       "name": "Memory cards",
-      "meta": "Easy · about 4 min",
+      "meta": "About 4 min",
       "desc": "Flip one English card and one Vietnamese card to find matching pairs. Each English card is read aloud.",
       "tags": ["Memory", "Meaning"],
       "needs": "Needs at least 2 words with a meaning"
     },
     "hangman": {
       "name": "Flower guess",
-      "meta": "Medium · about 5 min",
+      "meta": "About 5 min",
       "desc": "Read the meaning and guess the word letter by letter. Each miss drops a petal, so save the flower!",
       "tags": ["Spelling", "Word shape"],
       "needs": "Needs words of 3–18 letters, no digits or symbols"
     },
     "wordsearch": {
       "name": "Word search",
-      "meta": "Medium · about 6 min",
+      "meta": "About 6 min",
       "desc": "English words hide in the letter grid and their Vietnamese meanings are your only clues. Drag to circle them.",
       "tags": ["Word shape", "Recall"],
       "needs": "Needs at least 2 words of 3–10 letters"
     },
     "sentence": {
       "name": "Sentence builder",
-      "meta": "Hard · about 6 min",
+      "meta": "About 6 min",
       "desc": "Your example sentences are cut into colourful pieces. Put them back in order, then hear the sentence.",
       "tags": ["Grammar", "Usage"],
       "needs": "Needs words with an example of 3–14 words"
     },
     "truefalse": {
       "name": "True or false",
-      "meta": "Easy · about 2 min",
+      "meta": "About 2 min",
       "desc": "One word, one meaning: do they match? Decide fast with ← and →.",
       "tags": ["Meaning", "Speed"],
       "needs": "Needs at least 1 word with a meaning"
     },
     "match": {
       "name": "Match pairs",
-      "meta": "Easy · about 2 min",
+      "meta": "About 2 min",
       "desc": "Match each English word to its Vietnamese meaning as fast as you can. A good warm-up.",
       "tags": ["Meaning", "Speed"],
       "needs": "Needs at least 2 words with a meaning"
     },
     "quiz": {
       "name": "Quick quiz",
-      "meta": "Easy · about 3 min",
-      "desc": "Pick 1 of 4 meanings. Flip to Vietnamese → English, or guess the word from your own picture.",
+      "meta": "About 3 min",
+      "desc": "Pick the right meaning. Flip to Vietnamese → English, or guess the word from your own picture.",
       "tags": ["Meaning", "Pictures"],
       "needs": "Needs at least 1 word with a meaning"
     },
     "listen": {
       "name": "Listen & type",
-      "meta": "Medium · about 4 min",
+      "meta": "About 4 min",
       "desc": "Hear the word, then type it. Trains your ear and spelling together, with a slow replay.",
       "tags": ["Listening", "Spelling"],
       "needs": "Needs English words with a meaning"
     },
     "scramble": {
       "name": "Unscramble",
-      "meta": "Medium · about 4 min",
+      "meta": "About 4 min",
       "desc": "The letters are shuffled: read the meaning and put them back in order. Great for spelling.",
       "tags": ["Spelling", "Word shape"],
       "needs": "Needs words of 3–18 letters, no digits or symbols"
     },
     "fill": {
       "name": "Fill the gap",
-      "meta": "Hard · about 5 min",
+      "meta": "About 5 min",
       "desc": "Uses the example sentences you saved, with one gap. Pick the word that fits the context.",
       "tags": ["Context", "Usage"],
       "needs": "Needs words whose example contains the word"
     },
     "challenge": {
       "name": "60-second challenge",
-      "meta": "Mixed questions · 3 lives",
+      "meta": "Mixed questions · limited lives",
       "desc": "The question direction keeps changing and streaks multiply your score. Beat your own best.",
       "tags": ["Mixed", "Speed"],
       "needs": "Needs at least 4 words with a meaning"
@@ -130,21 +172,22 @@
     "skillLabel": "Filter games by skill",
     "skill": {
       "all": "All games",
-      "adventure": "Adventure",
+      "3d": "3D games",
+      "2d": "2D games",
       "meaning": "Meaning",
       "spelling": "Listening & spelling",
       "context": "Context",
       "speed": "Speed"
     },
-    "badge": { "space": "3D adventure", "island": "2D adventure" },
+    "badge": { "3d": "3D", "2d": "2D" },
     "gamesLabel": "Games",
     "allUsable_one": "Works with {{count}} word",
     "allUsable_other": "Works with all {{count}} words",
     "someUsable": "{{usable}}/{{total}} words usable",
     "needPool_one": "Needs at least {{count}} word with a meaning",
     "needPool_other": "Needs at least {{count}} words with a meaning",
-    "best": "Best: {{count}} pts",
-    "play": "Play",
+    "best": "Best",
+    "playLabel": "Choose a level to play {{name}}",
     "emptyTitle": "No words to play with yet",
     "emptyText": "Games use the words you saved (they need a meaning). Add a few words or pick another topic.",
     "goVocab": "Go to My Vocabulary",
@@ -170,7 +213,7 @@
     "askMeaning": "What does this word mean?",
     "askWord": "Which English word means this?",
     "askImage": "Which word is this picture?",
-    "keys": "Press 1–4 to answer · Space to listen again"
+    "keys": "Press a number key to answer · Space to listen again"
   },
   "challenge": {
     "subtitle": "Answer as many as you can before time runs out",
@@ -180,6 +223,7 @@
   },
   "listen": {
     "title": "Listen, then type what you hear",
+    "noClue": "Hard: no clue",
     "clue_one": "Clue: {{count}} letter",
     "clue_other": "Clue: {{count}} letters",
     "play": "Play sound",
@@ -196,6 +240,9 @@
     "clueLabel": "Meaning to guess",
     "letters_one": "{{count}} letter",
     "letters_other": "{{count}} letters",
+    "startsWith": "Starts with {{letter}}",
+    "decoys_one": "{{count}} extra letter",
+    "decoys_other": "{{count}} extra letters",
     "slotsLabel": "Your word",
     "tilesLabel": "Letters",
     "returnLetter": "Return letter {{letter}}",
@@ -209,7 +256,7 @@
   },
   "fill": {
     "title": "Pick the word that fits",
-    "help": "Sentences come from the examples you saved. Press 1–4 to answer.",
+    "help": "Sentences come from the examples you saved. Press a number key to answer.",
     "sentenceLabel": "Sentence",
     "blank": "gap",
     "hint": "Show the meaning (−{{points}} pts)",
@@ -217,6 +264,7 @@
     "wrong": "Not quite, you picked “{{given}}”"
   },
   "level": {
+    "noWebgl": "3D graphics (WebGL) are off in this browser, so this game can't run. Try another browser, or play Adventure Island.",
     "pick": "Choose a level",
     "stars": "{{count}}/3 stars",
     "questions_one": "{{count}} question",
@@ -252,7 +300,6 @@
     "help": "Use ← → (or swipe) to switch lanes, or 1–3 to jump to a lane. Dodge asteroids and fly through the gate with the right answer. Press P to pause.",
     "left": "Move left",
     "right": "Move right",
-    "noWebgl": "3D graphics (WebGL) are off in this browser, so this game can't run. Try another browser, or play Adventure Island.",
     "world": {
       "neon": "Neon City",
       "candy": "Candy Desert",
@@ -275,6 +322,93 @@
       "volcano": "Volcano"
     }
   },
+  "penalty": {
+    "mapTitle": "Which stadium are you playing in?",
+    "help": "Click a target (or press 1–4) to pick your answer, then hit Shoot or Space while the white marker is in the green zone for bonus points. Press P to pause.",
+    "pickTarget": "Pick the target with the right answer",
+    "shoot": "Shoot!",
+    "world": {
+      "village": "Village Pitch",
+      "beach": "Sunset Beach",
+      "snow": "Snow Field",
+      "city": "City Night",
+      "final": "The Final"
+    }
+  },
+  "ufo": {
+    "mapTitle": "Which sky will you defend?",
+    "help": "Move the mouse to aim and click a UFO to shoot, or press 1–4 (left to right). Hit the right one before they get close. Press P to pause.",
+    "tip": "Click the UFO with the right answer",
+    "world": {
+      "farm": "Night Farm",
+      "desert": "Sunset Desert",
+      "arctic": "The Arctic",
+      "jungle": "Deep Jungle",
+      "mars": "Mars"
+    }
+  },
+  "tower": {
+    "mapTitle": "Where will you build?",
+    "help": "Answer right to earn a block, then press Drop or Space when it is right above the tower. A wrong answer shrinks the next block. Press P to pause.",
+    "drop": "Drop block",
+    "perfect": "Perfect drop! +{{points}} pts",
+    "ok": "Nice, it holds!",
+    "miss": "Missed the tower, drop it again",
+    "world": {
+      "candy": "Candy Island",
+      "sunset": "Sunset",
+      "ocean": "Blue Ocean",
+      "aurora": "Aurora",
+      "cosmos": "Cosmos"
+    }
+  },
+  "snake": {
+    "mapTitle": "Which garden will the snake explore?",
+    "help": "Use the arrow keys (or swipe) to eat the letters of the word in order. Avoid rocks and your own tail; on Hard the walls hurt too. Press P to pause.",
+    "ask": "Spell the word that means",
+    "slots": "Letters eaten",
+    "slips_one": "{{count}} wrong letter allowed",
+    "slips_other": "{{count}} wrong letters allowed",
+    "noSlips": "One wrong letter and the word is lost",
+    "go": "Press an arrow key or swipe to start",
+    "world": {
+      "garden": "Flower Garden",
+      "sand": "Sandy Beach",
+      "candy": "Candy Land",
+      "ice": "Frozen Lake",
+      "neon": "Neon Night"
+    }
+  },
+  "miner": {
+    "mapTitle": "Which mine today?",
+    "help": "Tap the screen or press Space to drop the claw. Grab the nugget with the right answer before time runs out; rocks are heavy and slow. Press P to pause.",
+    "tip": "Tap or press Space to drop the claw",
+    "world": {
+      "gold": "Gold Mine",
+      "copper": "Copper Canyon",
+      "crystal": "Crystal Cave",
+      "jade": "Jade Forest",
+      "magma": "Magma Core"
+    }
+  },
+  "castle": {
+    "mapTitle": "Which castle will you defend?",
+    "help": "Every monster carries a meaning. Type the English word and the cannon fires by itself; on Easy, pick the answer (keys 1–4). Don't let them reach the gate.",
+    "type": "Type the English word for a meaning in the bubbles",
+    "pick": "Which word means “{{meaning}}”?",
+    "world": {
+      "meadow": "Meadow Castle",
+      "autumn": "Autumn Castle",
+      "frost": "Frost Castle",
+      "swamp": "Swamp Castle",
+      "shadow": "Shadow Castle"
+    }
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
+  },
   "memory": {
     "title": "Find the matching pairs",
     "help": "Flip one EN card and one VI card. Remember where they are to use fewer flips.",
@@ -291,7 +425,7 @@
   "balloon": {
     "ask": "Pop the balloon that means",
     "escaped": "It floated away! This word will come back next round",
-    "keys": "Click a balloon or press 1–4"
+    "keys": "Click a balloon or press its number"
   },
   "hangman": {
     "title": "Guess the English word that means",
@@ -303,7 +437,12 @@
   },
   "wordsearch": {
     "title": "Find the English words by meaning",
-    "help": "Drag from the first letter to the last, or tap both ends. Words run across, down or diagonally.",
+    "help": "Drag from the first letter to the last, or tap both ends.",
+    "directions": {
+      "easy": "Words run across or down.",
+      "medium": "Words run across, down or diagonally.",
+      "hard": "Words run in any direction, even backwards."
+    },
     "board": "Letter grid",
     "progress": "Found {{done}}/{{total}}",
     "hint": "First letter (−{{points}})",
@@ -317,7 +456,8 @@
     "empty": "Tap the pieces below in the right order",
     "chips": "Sentence pieces",
     "hint": "Next piece (−{{points}})",
-    "almost": "Almost! The red pieces are in the wrong place. Tap to remove them and try once more.",
+    "almost_one": "Almost! The red pieces are in the wrong place. Tap to remove them and try again. {{count}} check left.",
+    "almost_other": "Almost! The red pieces are in the wrong place. Tap to remove them and try again. {{count}} checks left.",
     "wrong": "The sentence is: {{sentence}}"
   },
   "feedback": {
@@ -338,6 +478,7 @@
     "scoreWithBest": "Score (previous best: {{best}})",
     "bestStreak": "Longest streak",
     "time": "Time",
+    "harder": "Try {{level}}",
     "replayWrong_one": "Replay the missed word",
     "replayWrong_other": "Replay {{count}} missed words",
     "playAgain": "Play this round again",

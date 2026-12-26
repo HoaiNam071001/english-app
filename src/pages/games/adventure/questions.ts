@@ -14,6 +14,9 @@ export interface Ask {
   options: { id: string; label: string }[];
 }
 
+/** Màu đáp án trên sân 3D: đủ đậm cho chữ trắng, tránh đỏ / xanh lá. */
+export const ASK_COLORS = ["#0369a1", "#6d28d9", "#b45309", "#be185d"];
+
 const isSpeakable = (w: VocabularyItem) => /[a-z]/i.test(w.text);
 
 /** `englishOnly`: đáp án phải là từ tiếng Anh (vừa với bảng tên trên cổng 3D). */

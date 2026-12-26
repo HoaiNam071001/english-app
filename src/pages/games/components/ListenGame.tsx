@@ -4,9 +4,10 @@ import { AccentType } from "@/types";
 import { Lightbulb, Volume2 } from "lucide-react";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useDifficulty } from "../difficulty";
 import { GameAnswer, GameProps } from "../types";
 import { speakWord } from "../speech";
-import { norm, shuffle } from "../utils";
+import { norm, shortMeaning, shuffle } from "../utils";
 import {
   AnswerFeedback,
   GameShell,
@@ -19,6 +20,7 @@ const POINTS = 60;
 
 export const ListenGame = ({ words, onFinish, onExit }: GameProps) => {
   const { t } = useTranslation("games");
+  const { difficulty } = useDifficulty();
   const [queue] = useState(() => shuffle(words));
   const [index, setIndex] = useState(0);
   const [typed, setTyped] = useState("");
@@ -125,8 +127,10 @@ export const ListenGame = ({ words, onFinish, onExit }: GameProps) => {
       <div className="text-center">
         <h1 className="text-2xl font-bold">{t("listen.title")}</h1>
         <p className="text-sm text-muted-foreground mt-1">
-          {t("listen.clue", { count: letters })}
-          {word.partOfSpeech?.[0] && ` · ${word.partOfSpeech[0]}`}
+          {/* Dễ: cho biết nghĩa; Khó: không gợi ý gì, chỉ nghe */}
+          {difficulty === "hard" ? t("listen.noClue") : t("listen.clue", { count: letters })}
+          {difficulty !== "hard" && word.partOfSpeech?.[0] && ` · ${word.partOfSpeech[0]}`}
+          {difficulty === "easy" && ` · ${shortMeaning(word.meaning)}`}
         </p>
       </div>
 
@@ -170,7 +174,13 @@ export const ListenGame = ({ words, onFinish, onExit }: GameProps) => {
         </div>
       </div>
 
-      <div aria-hidden="true" className="flex flex-wrap justify-center gap-2">
+      <div
+        aria-hidden="true"
+        className={cn(
+          "flex flex-wrap justify-center gap-2",
+          difficulty === "hard" && result === null && "hidden",
+        )}
+      >
         {[...target].map((ch, i) => {
           if (ch === " ") return <span key={i} className="w-3" />;
           // Trả lời sai: hiện đáp án đúng bằng 1 màu trung tính, không so với chữ đã gõ

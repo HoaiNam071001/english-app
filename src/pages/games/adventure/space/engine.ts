@@ -1,8 +1,5 @@
 import * as THREE from "three";
-import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
-import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
-import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
+import { between, Engine3D, labelTexture, pick, skyDome, starField } from "../three/base";
 import { PropShape, SpaceWorld } from "./worlds";
 
 /** Màu 3 làn trái / giữa / phải, trùng với 3 ô đáp án trên HUD. */
@@ -29,7 +26,6 @@ const LANE_WIDTH = 4.4;
 const laneX = (lane: number) => (lane - 1) * LANE_WIDTH;
 /** Từ lúc hiện câu hỏi tới lúc chạm cổng (giây). */
 const LEAD_SECONDS = 8;
-const PARTICLES = 700;
 const DESPAWN_Z = 14;
 
 const TERRAIN_VERTEX = /* glsl */ `
@@ -68,24 +64,6 @@ const TERRAIN_FRAGMENT = /* glsl */ `
     color = mix(color, uLine, line * 0.75);
     float fog = smoothstep(50.0, 185.0, vDepth);
     gl_FragColor = vec4(mix(color, uFog, fog), 1.0);
-  }
-`;
-
-const SKY_VERTEX = /* glsl */ `
-  varying vec3 vDir;
-  void main() {
-    vDir = normalize(position);
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-  }
-`;
-
-const SKY_FRAGMENT = /* glsl */ `
-  uniform vec3 uSky;
-  uniform vec3 uHorizon;
-  varying vec3 vDir;
-  void main() {
-    float t = pow(clamp(vDir.y * 1.7 + 0.02, 0.0, 1.0), 0.55);
-    gl_FragColor = vec4(mix(uHorizon, uSky, t), 1.0);
   }
 `;
 
@@ -129,59 +107,6 @@ const UV_VERTEX = /* glsl */ `
   }
 `;
 
-const pick = <T,>(list: readonly T[]) => list[Math.floor(Math.random() * list.length)];
-const between = (min: number, max: number) => min + Math.random() * (max - min);
-
-/** Đốm tròn mờ dần ra rìa, dùng cho mọi hạt sáng. */
-const sparkTexture = () => {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 64;
-  const c = canvas.getContext("2d")!;
-  const glow = c.createRadialGradient(32, 32, 0, 32, 32, 32);
-  glow.addColorStop(0, "#fff");
-  glow.addColorStop(0.35, "rgba(255,255,255,.75)");
-  glow.addColorStop(1, "rgba(255,255,255,0)");
-  c.fillStyle = glow;
-  c.fillRect(0, 0, 64, 64);
-  return new THREE.CanvasTexture(canvas);
-};
-
-/** Bảng tên trên cổng: vẽ chữ lên canvas rồi dán vào mặt phẳng 3D. */
-const labelTexture = (text: string, color: string) => {
-  const canvas = document.createElement("canvas");
-  canvas.width = 1024;
-  canvas.height = 300;
-  const c = canvas.getContext("2d")!;
-  c.fillStyle = color;
-  c.beginPath();
-  c.roundRect(8, 8, 1008, 284, 70);
-  c.fill();
-  c.lineWidth = 12;
-  c.strokeStyle = "rgba(255,255,255,.85)";
-  c.stroke();
-
-  c.fillStyle = "#fff";
-  c.textAlign = "center";
-  c.textBaseline = "middle";
-  const font = (px: number) => `800 ${px}px system-ui, sans-serif`;
-  const words = text.split(" ");
-  // Cụm dài thì tách 2 dòng cho chữ to, dễ đọc từ xa
-  const half = Math.ceil(words.length / 2);
-  const lines =
-    text.length > 14 && words.length > 1
-      ? [words.slice(0, half).join(" "), words.slice(half).join(" ")]
-      : [text];
-  let px = lines.length > 1 ? 120 : 170;
-  c.font = font(px);
-  while (px > 40 && lines.some((l) => c.measureText(l).width > 920)) c.font = font((px -= 6));
-  lines.forEach((l, i) => c.fillText(l, 512, 156 + (i - (lines.length - 1) / 2) * px * 1.05));
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 8;
-  return texture;
-};
-
 const heartGeometry = () => {
   const s = new THREE.Shape();
   s.moveTo(0, 0.45);
@@ -207,18 +132,9 @@ const propGeometry = (shape: PropShape): THREE.BufferGeometry => {
   }
 };
 
-export class SpaceEngine {
+export class SpaceEngine extends Engine3D {
   /** Bật khi người chơi đang thiếu mạng, để đường bay có thể thả tim. */
   needHeart = false;
-
-  private renderer: THREE.WebGLRenderer;
-  private composer: EffectComposer;
-  private bloom: UnrealBloomPass;
-  private scene = new THREE.Scene();
-  private camera = new THREE.PerspectiveCamera(62, 1, 0.1, 700);
-  private resizer: ResizeObserver;
-  private raf = 0;
-  private last = 0;
 
   private ship = new THREE.Group();
   private flames: THREE.Mesh[] = [];
@@ -229,18 +145,6 @@ export class SpaceEngine {
   private stars: THREE.Points;
   private props: THREE.Mesh[] = [];
   private track: TrackItem[] = [];
-
-  private particlePositions = new Float32Array(PARTICLES * 3);
-  private particleColors = new Float32Array(PARTICLES * 3);
-  private particles = Array.from({ length: PARTICLES }, () => ({
-    velocity: new THREE.Vector3(),
-    color: new THREE.Color(),
-    life: 0,
-    max: 1,
-  }));
-  private particleCursor = 0;
-  private spark = sparkTexture();
-  private particleGeometry = new THREE.BufferGeometry();
 
   private geometries = {
     rock: new THREE.IcosahedronGeometry(1.45, 1),
@@ -262,31 +166,20 @@ export class SpaceEngine {
     heart: new THREE.MeshStandardMaterial({ color: "#fb7185", emissive: "#e11d48", emissiveIntensity: 0.8 }),
   };
 
-  private time = 0;
   private distance = 0;
   private speedScale = 0.2;
   private targetSpeedScale = 1;
   private slowUntil = 0;
-  private shake = 0;
   private invulnerableUntil = 0;
-  private paused = false;
-  private disposed = false;
   private warping = false;
-  private timers: { at: number; run: () => void }[] = [];
-  private frames = { count: 0, time: 0 };
 
   constructor(
-    private container: HTMLElement,
+    container: HTMLElement,
     private world: SpaceWorld,
     private events: SpaceEvents,
-    private reducedMotion: boolean,
+    reducedMotion: boolean,
   ) {
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    this.renderer.domElement.className = "absolute inset-0 size-full";
-    this.renderer.domElement.setAttribute("aria-hidden", "true");
-    container.appendChild(this.renderer.domElement);
-
+    super(container, reducedMotion, { bloom: [0.36, 0.7] });
     // Địa hình núi lưới neon
     this.terrain = new THREE.ShaderMaterial({
       vertexShader: TERRAIN_VERTEX,
@@ -304,27 +197,11 @@ export class SpaceEngine {
 
     this.buildSky();
     this.planet = this.buildPlanet();
-    this.stars = this.buildStars();
+    this.stars = starField();
+    this.scene.add(this.stars);
     this.buildLights();
     this.buildProps();
     this.shield = this.buildShip();
-    this.buildParticles();
-
-    this.composer = new EffectComposer(
-      this.renderer,
-      // samples: khử răng cưa, vì vẽ qua bộ hiệu ứng thì antialias của renderer không còn tác dụng
-      new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }),
-    );
-    this.composer.addPass(new RenderPass(this.scene, this.camera));
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.36, 0.5, 0.7);
-    this.composer.addPass(this.bloom);
-    this.composer.addPass(new OutputPass());
-
-    this.resizer = new ResizeObserver(() => this.resize());
-    this.resizer.observe(container);
-    this.resize();
-    this.last = performance.now();
-    this.raf = requestAnimationFrame(this.loop);
   }
 
   // ---------- Điều khiển từ React ----------
@@ -335,16 +212,6 @@ export class SpaceEngine {
 
   setLane(lane: number) {
     if (!this.paused && !this.warping) this.lane = Math.max(0, Math.min(2, lane));
-  }
-
-  setPaused(paused: boolean) {
-    this.paused = paused;
-    this.last = performance.now();
-  }
-
-  /** Gọi `run` sau `seconds` giây chơi (đứng yên khi tạm dừng). */
-  after(seconds: number, run: () => void) {
-    this.timers.push({ at: this.time + seconds, run });
   }
 
   /** Thả hàng cổng mang đáp án ở xa, kèm thiên thạch và ngọc trên đường tới đó. */
@@ -384,41 +251,18 @@ export class SpaceEngine {
     this.targetSpeedScale = 0.05;
   }
 
-  dispose() {
-    this.disposed = true;
-    cancelAnimationFrame(this.raf);
-    this.resizer.disconnect();
+  override dispose() {
     this.track.forEach((item) => this.releaseItem(item));
-    this.scene.traverse((o) => {
-      if (o instanceof THREE.Mesh || o instanceof THREE.Points) {
-        o.geometry.dispose();
-        (Array.isArray(o.material) ? o.material : [o.material]).forEach((m: THREE.Material) => m.dispose());
-      }
-    });
     Object.values(this.geometries).forEach((g) => g.dispose());
     Object.values(this.materials).forEach((m) => m.dispose());
-    this.spark.dispose();
-    this.bloom.dispose();
-    this.composer.dispose();
-    this.renderer.dispose();
-    this.renderer.forceContextLoss();
-    this.renderer.domElement.remove();
+    super.dispose();
   }
 
   // ---------- Dựng cảnh ----------
 
   private buildSky() {
     const { sky, horizon, sun } = this.world;
-    const dome = new THREE.Mesh(
-      new THREE.SphereGeometry(500, 32, 20),
-      new THREE.ShaderMaterial({
-        vertexShader: SKY_VERTEX,
-        fragmentShader: SKY_FRAGMENT,
-        side: THREE.BackSide,
-        depthWrite: false,
-        uniforms: { uSky: { value: new THREE.Color(sky) }, uHorizon: { value: new THREE.Color(horizon) } },
-      }),
-    );
+    const dome = skyDome(sky, horizon);
     const disc = new THREE.Mesh(
       new THREE.PlaneGeometry(190, 190),
       new THREE.ShaderMaterial({
@@ -454,31 +298,6 @@ export class SpaceEngine {
     group.position.set(125, 105, -330);
     this.scene.add(group);
     return group;
-  }
-
-  private buildStars() {
-    const count = 900;
-    const positions = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      const dir = new THREE.Vector3(between(-1, 1), between(0.08, 1), between(-1, 0.3)).normalize();
-      dir.multiplyScalar(450).toArray(positions, i * 3);
-    }
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    const points = new THREE.Points(
-      geometry,
-      new THREE.PointsMaterial({
-        color: "#fff",
-        size: 2,
-        sizeAttenuation: false,
-        transparent: true,
-        opacity: 0.85,
-        fog: false,
-        depthWrite: false,
-      }),
-    );
-    this.scene.add(points);
-    return points;
   }
 
   private buildLights() {
@@ -592,25 +411,6 @@ export class SpaceEngine {
     return shield;
   }
 
-  private buildParticles() {
-    this.particleGeometry.setAttribute("position", new THREE.BufferAttribute(this.particlePositions, 3));
-    this.particleGeometry.setAttribute("color", new THREE.BufferAttribute(this.particleColors, 3));
-    const points = new THREE.Points(
-      this.particleGeometry,
-      new THREE.PointsMaterial({
-        size: 0.62,
-        map: this.spark,
-        vertexColors: true,
-        transparent: true,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-        fog: false,
-      }),
-    );
-    points.frustumCulled = false;
-    this.scene.add(points);
-  }
-
   // ---------- Vật thể trên đường bay ----------
 
   private addItem(kind: TrackKind, lane: number, node: THREE.Object3D, spin = new THREE.Vector3()) {
@@ -679,62 +479,9 @@ export class SpaceEngine {
     });
   }
 
-  private emit(position: THREE.Vector3, velocity: THREE.Vector3, color: string, life: number) {
-    const i = this.particleCursor;
-    this.particleCursor = (i + 1) % PARTICLES;
-    const p = this.particles[i];
-    p.velocity.copy(velocity);
-    p.color.set(color);
-    p.life = p.max = life;
-    position.toArray(this.particlePositions, i * 3);
-  }
-
-  private burst(position: THREE.Vector3, colors: string[], count: number, power: number) {
-    const v = new THREE.Vector3();
-    for (let i = 0; i < count; i++) {
-      v.set(between(-1, 1), between(-0.6, 1), between(-1, 1)).normalize().multiplyScalar(between(0.3, 1) * power);
-      this.emit(position, v, pick(colors), between(0.5, 1.1));
-    }
-  }
-
   // ---------- Vòng lặp ----------
 
-  private loop = (now: number) => {
-    if (this.disposed) return;
-    this.raf = requestAnimationFrame(this.loop);
-    const raw = (now - this.last) / 1000;
-    this.last = now;
-    if (!this.paused) {
-      this.tuneQuality(raw);
-      this.update(Math.min(raw, 0.05));
-    }
-    if (!this.disposed) this.composer.render();
-  };
-
-  /** Máy yếu: giảm độ phân giải trước, vẫn chậm thì tắt hiệu ứng phát sáng. */
-  private tuneQuality(raw: number) {
-    this.frames.count++;
-    this.frames.time += raw;
-    if (this.frames.count < 90) return;
-    const average = this.frames.time / this.frames.count;
-    this.frames = { count: 0, time: 0 };
-    if (average < 1 / 38) return;
-    if (this.renderer.getPixelRatio() > 1) {
-      this.renderer.setPixelRatio(1);
-      this.resize();
-    } else {
-      this.bloom.enabled = false;
-    }
-  }
-
-  private update(dt: number) {
-    this.time += dt;
-    const due = this.timers.filter((t) => t.at <= this.time);
-    if (due.length) {
-      this.timers = this.timers.filter((t) => t.at > this.time);
-      due.forEach((t) => t.run());
-    }
-
+  protected update(dt: number) {
     const slow = this.time < this.slowUntil ? 0.35 : 1;
     this.speedScale += (this.targetSpeedScale * slow - this.speedScale) * Math.min(1, dt * 4);
     const step = this.world.speed * this.speedScale * dt;
@@ -745,7 +492,7 @@ export class SpaceEngine {
     this.updateShip(dt);
     this.updateTrack(dt, step);
     this.updateScenery(dt, step);
-    this.updateParticles(dt, step);
+    this.updateParticles(dt, step * 0.35);
     this.updateCamera(dt);
   }
 
@@ -824,31 +571,12 @@ export class SpaceEngine {
     this.stars.rotation.z += dt * 0.004;
   }
 
-  private updateParticles(dt: number, step: number) {
-    this.particles.forEach((p, i) => {
-      if (p.life <= 0) return;
-      p.life -= dt;
-      const k = i * 3;
-      const fade = Math.max(0, p.life / p.max);
-      this.particlePositions[k] += p.velocity.x * dt;
-      this.particlePositions[k + 1] += p.velocity.y * dt;
-      this.particlePositions[k + 2] += p.velocity.z * dt + step * 0.35;
-      this.particleColors[k] = p.color.r * fade;
-      this.particleColors[k + 1] = p.color.g * fade;
-      this.particleColors[k + 2] = p.color.b * fade;
-    });
-    this.particleGeometry.attributes.position.needsUpdate = true;
-    this.particleGeometry.attributes.color.needsUpdate = true;
-  }
-
   private updateCamera(dt: number) {
-    this.shake = Math.max(0, this.shake - dt * 2.2);
-    const jolt = this.reducedMotion ? 0 : this.shake * 0.45;
     const portrait = this.camera.aspect < 1;
     const follow = this.ship.position.x * (portrait ? 0.62 : 0.4);
     this.camera.position.set(
-      follow + between(-jolt, jolt),
-      (portrait ? 5.4 : 4.3) + between(-jolt, jolt),
+      follow + this.jolt(),
+      (portrait ? 5.4 : 4.3) + this.jolt(),
       portrait ? 11.5 : 9.2,
     );
     this.camera.lookAt(follow * 0.8, 1.7, -14);
@@ -857,15 +585,5 @@ export class SpaceEngine {
       this.camera.fov += (fov - this.camera.fov) * Math.min(1, dt * 4);
       this.camera.updateProjectionMatrix();
     }
-  }
-
-  private resize() {
-    const { clientWidth: w, clientHeight: h } = this.container;
-    if (!w || !h) return;
-    this.renderer.setSize(w, h, false);
-    this.composer.setPixelRatio(this.renderer.getPixelRatio());
-    this.composer.setSize(w, h);
-    this.camera.aspect = w / h;
-    this.camera.updateProjectionMatrix();
   }
 }

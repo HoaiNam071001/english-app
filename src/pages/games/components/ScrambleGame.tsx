@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { VocabularyItem } from "@/types";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useDifficulty } from "../difficulty";
 import { pop } from "../meta";
 import { GameAnswer, GameProps } from "../types";
 import { isPlainKey, shortMeaning, shuffle } from "../utils";
@@ -29,8 +30,13 @@ const scrambleLetters = (word: VocabularyItem) => {
   return out;
 };
 
+const ALPHABET = "abcdefghijklmnopqrstuvwxyz";
+const randomLetters = (count: number) =>
+  Array.from({ length: count }, () => ALPHABET[Math.floor(Math.random() * ALPHABET.length)]);
+
 export const ScrambleGame = ({ words, onFinish, onExit }: GameProps) => {
   const { t } = useTranslation("games");
+  const { difficulty, tuning } = useDifficulty();
   const [queue] = useState(() => shuffle(words));
   const [index, setIndex] = useState(0);
   const [placed, setPlaced] = useState<number[]>([]);
@@ -54,7 +60,12 @@ export const ScrambleGame = ({ words, onFinish, onExit }: GameProps) => {
     () => chars.filter(isLetter).map((c) => c.toLowerCase()),
     [chars],
   );
-  const tiles = useMemo(() => (word ? scrambleLetters(word) : []), [word]);
+  const tiles = useMemo(() => {
+    if (!word) return [];
+    const letters = scrambleLetters(word);
+    // Mức Khó: trộn thêm vài chữ thừa
+    return tuning.decoys ? shuffle([...letters, ...randomLetters(tuning.decoys)]) : letters;
+  }, [word, tuning.decoys]);
 
   const built = placed.map((i) => tiles[i]).join("");
   const full = placed.length === answerLetters.length;
@@ -195,6 +206,8 @@ export const ScrambleGame = ({ words, onFinish, onExit }: GameProps) => {
         <div className="text-[13px] mt-1.5">
           {word.partOfSpeech?.[0] ? `${word.partOfSpeech[0]} · ` : ""}
           {t("scramble.letters", { count: answerLetters.length })}
+          {difficulty === "easy" && ` · ${t("scramble.startsWith", { letter: answerLetters[0].toUpperCase() })}`}
+          {difficulty === "hard" && ` · ${t("scramble.decoys", { count: tuning.decoys })}`}
         </div>
       </section>
 

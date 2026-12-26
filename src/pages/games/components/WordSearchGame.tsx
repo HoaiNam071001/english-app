@@ -4,6 +4,7 @@ import { VocabularyItem } from "@/types";
 import { Lightbulb } from "lucide-react";
 import { KeyboardEvent as ReactKeyboardEvent, PointerEvent, useCallback, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useDifficulty } from "../difficulty";
 import { pop } from "../meta";
 import { speakWord } from "../speech";
 import { GameProps } from "../types";
@@ -18,6 +19,7 @@ const HINT_PENALTY = 30;
 
 export const WordSearchGame = ({ words, onFinish, onExit }: GameProps) => {
   const { t } = useTranslation("games");
+  const { difficulty } = useDifficulty();
   const run = useGameRun(onFinish);
   const elapsed = useElapsed(run.startedAt);
   const [rounds] = useState(() => evenChunks(shuffle(words), ROUND_SIZE));
@@ -33,7 +35,7 @@ export const WordSearchGame = ({ words, onFinish, onExit }: GameProps) => {
   const board = useRef<HTMLDivElement>(null);
 
   const roundWords = rounds[round];
-  const grid = useMemo(() => buildWordGrid(roundWords.map((w) => onlyLetters(w.text))), [roundWords]);
+  const grid = useMemo(() => buildWordGrid(roundWords.map((w) => onlyLetters(w.text)), difficulty), [roundWords, difficulty]);
   const done = revealed || roundWords.every((w) => found[w.id!]);
 
   const colorOf = useMemo(() => {
@@ -182,7 +184,7 @@ export const WordSearchGame = ({ words, onFinish, onExit }: GameProps) => {
     >
       <div className="text-center">
         <h1 className="text-2xl font-bold">{t("wordsearch.title")}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">{t("wordsearch.help")}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{t("wordsearch.help")} {t(`wordsearch.directions.${difficulty}`)}</p>
       </div>
       <div className="mx-auto grid w-full max-w-4xl items-start gap-5 md:grid-cols-[1.2fr_1fr]">
         <div

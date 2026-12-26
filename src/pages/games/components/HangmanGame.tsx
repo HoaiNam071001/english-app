@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useDifficulty } from "../difficulty";
 import { pop } from "../meta";
 import { speakWord } from "../speech";
 import { GameProps } from "../types";
@@ -9,26 +10,35 @@ import { useGameRun } from "../useGameRun";
 import { isPlainKey, onlyLetters, shortMeaning, shuffle } from "../utils";
 import { AnswerFeedback, GameShell, StatPill, StreakPill } from "./GameShell";
 
-const PETALS = 6;
 const POINTS = 100;
 const MISS_PENALTY = 10;
 const ALPHABET = [..."abcdefghijklmnopqrstuvwxyz"];
 const VOWELS = "aeiou";
 
-/** Bông hoa 6 cánh, mỗi lần đoán sai rụng 1 cánh. */
-const Flower = ({ left, happy, label }: { left: number; happy: boolean; label: string }) => (
+/** Bông hoa, mỗi lần đoán sai rụng 1 cánh. */
+const Flower = ({
+  petals,
+  left,
+  happy,
+  label,
+}: {
+  petals: number;
+  left: number;
+  happy: boolean;
+  label: string;
+}) => (
   <svg viewBox="0 0 220 260" role="img" aria-label={label} className="h-52 w-auto shrink-0 sm:h-64">
     <path d="M110 120 Q100 190 112 256" fill="none" stroke="#16a34a" strokeWidth="9" strokeLinecap="round" />
     <path d="M107 200 Q60 168 46 200 Q72 224 107 204Z" fill="#22c55e" />
     <path d="M109 222 Q158 188 172 216 Q146 244 110 228Z" fill="#4ade80" />
-    {Array.from({ length: PETALS }, (_, i) => {
+    {Array.from({ length: petals }, (_, i) => {
       const on = i < left;
       return (
-        <g key={i} transform={`rotate(${i * 60} 110 100)`}>
+        <g key={i} transform={`rotate(${(i * 360) / petals} 110 100)`}>
           <ellipse
             cx="110"
             cy="50"
-            rx="25"
+            rx={petals > 6 ? 20 : 25}
             ry="38"
             fill={pop(i).hex}
             className="origin-[110px_100px] transition-all duration-500 motion-reduce:transition-none"
@@ -52,17 +62,20 @@ const Flower = ({ left, happy, label }: { left: number; happy: boolean; label: s
 
 export const HangmanGame = ({ words, onFinish, onExit }: GameProps) => {
   const { t } = useTranslation("games");
+  const { difficulty, tuning } = useDifficulty();
+  const { petals } = tuning;
   const run = useGameRun(onFinish);
   const { answer, finish } = run;
   const [queue] = useState(() => shuffle(words));
   const [index, setIndex] = useState(0);
-  const [guessed, setGuessed] = useState("");
+  // Mức Dễ: mở sẵn chữ cái đầu
+  const [guessed, setGuessed] = useState(() => (difficulty === "easy" ? onlyLetters(queue[0].text)[0] : ""));
 
   const word = queue[index];
   const letters = onlyLetters(word.text);
   const misses = [...guessed].filter((c) => !letters.includes(c)).length;
   const won = [...letters].every((c) => guessed.includes(c));
-  const over = won || misses >= PETALS;
+  const over = won || misses >= petals;
   const points = POINTS - misses * MISS_PENALTY;
 
   const guess = useCallback(
@@ -74,20 +87,20 @@ export const HangmanGame = ({ words, onFinish, onExit }: GameProps) => {
       if ([...letters].every((c) => now.includes(c))) {
         answer(word.id!, true, POINTS - nowMisses * MISS_PENALTY);
         void speakWord(word);
-      } else if (nowMisses >= PETALS) {
+      } else if (nowMisses >= petals) {
         const given = [...word.text].map((c) => (/[a-z]/i.test(c) && !now.includes(c.toLowerCase()) ? "_" : c));
         answer(word.id!, false, 0, given.join(""));
         void speakWord(word);
       }
     },
-    [over, guessed, letters, answer, word],
+    [over, guessed, letters, answer, word, petals],
   );
 
   const next = useCallback(() => {
     if (index + 1 >= queue.length) return finish();
     setIndex(index + 1);
-    setGuessed("");
-  }, [index, queue.length, finish]);
+    setGuessed(difficulty === "easy" ? onlyLetters(queue[index + 1].text)[0] : "");
+  }, [index, queue, finish, difficulty]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -119,9 +132,10 @@ export const HangmanGame = ({ words, onFinish, onExit }: GameProps) => {
     >
       <div className="game-tint flex flex-col items-center gap-5 rounded-3xl border p-5 sm:flex-row sm:p-7">
         <Flower
-          left={PETALS - misses}
+          petals={petals}
+          left={petals - misses}
           happy={won}
-          label={t("hangman.petals", { count: Math.max(0, PETALS - misses) })}
+          label={t("hangman.petals", { count: Math.max(0, petals - misses) })}
         />
         <div className="flex min-w-0 flex-1 flex-col items-center gap-5 text-center">
           <div>
