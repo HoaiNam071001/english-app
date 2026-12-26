@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import { Check } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ANSWER_STATE } from "../meta";
+import { ANSWER_STATE, pop } from "../meta";
 import { GameProps } from "../types";
 import { chunk, shortMeaning, shuffle } from "../utils";
 import { GameShell, StatPill, TimerPill } from "./GameShell";
@@ -88,10 +88,11 @@ export const MatchGame = ({ words, onFinish, onExit }: GameProps) => {
   };
 
   const tileClass = (id: string, side: "l" | "r") => {
-    if (matched.includes(id)) return ANSWER_STATE.correct;
-    if (wrongPair && wrongPair[side === "l" ? 0 : 1] === id) return ANSWER_STATE.wrong;
+    // Mỗi cặp đã ghép mang một màu riêng ở cả hai cột
+    if (matched.includes(id)) return cn("game-pop", pop(matched.indexOf(id)).tile);
+    if (wrongPair && wrongPair[side === "l" ? 0 : 1] === id) return cn("game-shake", ANSWER_STATE.wrong);
     if ((side === "l" ? left : right) === id) return ANSWER_STATE.selected;
-    return ANSWER_STATE.idle;
+    return "border-border bg-card hover:border-orange-400 hover:bg-orange-50 dark:hover:bg-orange-500/10";
   };
 
   const total = words.length;
@@ -134,7 +135,7 @@ export const MatchGame = ({ words, onFinish, onExit }: GameProps) => {
                   tryPair(w.id!, right);
                 }}
                 className={cn(
-                  "flex items-center gap-2.5 min-h-14 px-4 py-3 rounded-xl border-[1.5px] text-left text-base font-semibold transition-colors motion-reduce:transition-none cursor-pointer disabled:cursor-default",
+                  "flex items-center gap-2.5 min-h-14 px-4 py-3 rounded-xl border-2 text-left text-base font-semibold transition-colors motion-reduce:transition-none cursor-pointer disabled:cursor-default",
                   tileClass(w.id!, "l"),
                 )}
               >
@@ -161,7 +162,7 @@ export const MatchGame = ({ words, onFinish, onExit }: GameProps) => {
                   tryPair(left, w.id!);
                 }}
                 className={cn(
-                  "flex items-center gap-2.5 min-h-14 px-4 py-3 rounded-xl border-[1.5px] text-left text-base font-medium transition-colors motion-reduce:transition-none cursor-pointer disabled:cursor-default",
+                  "flex items-center gap-2.5 min-h-14 px-4 py-3 rounded-xl border-2 text-left text-base font-medium transition-colors motion-reduce:transition-none cursor-pointer disabled:cursor-default",
                   tileClass(w.id!, "r"),
                 )}
               >

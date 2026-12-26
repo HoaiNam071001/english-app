@@ -16,6 +16,17 @@ export const chunk = <T,>(arr: readonly T[], size: number): T[][] => {
   return out;
 };
 
+/** Chia đều thành các nhóm tối đa `max` phần tử, tránh nhóm cuối chỉ còn 1–2 từ (7 → 4 + 3). */
+export const evenChunks = <T,>(arr: readonly T[], max: number): T[][] => {
+  const groups = Math.ceil(arr.length / max);
+  return Array.from({ length: groups }, (_, g) =>
+    arr.slice(
+      Math.round((g * arr.length) / groups),
+      Math.round(((g + 1) * arr.length) / groups),
+    ),
+  );
+};
+
 export const norm = (s = "") => s.trim().toLowerCase().replace(/\s+/g, " ");
 
 /** Nghĩa có thể nhiều dòng: lấy dòng đầu tiên có chữ để làm đáp án ngắn gọn. */
@@ -64,6 +75,29 @@ export const findBlank = (w: VocabularyItem): ExampleBlank | null => {
     }
   }
   return null;
+};
+
+const SENTENCE_MIN = 3;
+const SENTENCE_MAX = 14;
+
+/** Câu ví dụ đầu tiên có chứa từ và đủ ngắn để xếp lại, tách sẵn theo khoảng trắng. */
+export const sentenceTokens = (w: VocabularyItem): string[] | null => {
+  const sentences = (w.example ?? "").replace(/([.!?]["”’']?)\s+/g, "$1\n").split("\n");
+  for (const example of sentences) {
+    const tokens = example.trim().split(/\s+/).filter(Boolean);
+    if (tokens.length < SENTENCE_MIN || tokens.length > SENTENCE_MAX) continue;
+    if (findBlank({ ...w, example })) return tokens;
+  }
+  return null;
+};
+
+/** Chỉ giữ chữ cái a–z, viết thường. */
+export const onlyLetters = (s = "") => s.toLowerCase().replace(/[^a-z]/g, "");
+
+/** Từ giấu được vào bảng chữ: 3–10 chữ cái sau khi bỏ khoảng trắng / gạch nối. */
+export const isGridWord = (w: VocabularyItem) => {
+  const t = w.text?.trim() ?? "";
+  return /^[a-zA-Z' -]+$/.test(t) && onlyLetters(t).length >= 3 && onlyLetters(t).length <= 10;
 };
 
 /** Từ xếp chữ được: chỉ gồm chữ cái và khoảng trắng / gạch nối / nháy, 3–18 ký tự. */

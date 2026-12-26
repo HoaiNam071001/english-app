@@ -1,6 +1,23 @@
 import { VocabularyItem } from "@/types";
 
-export type GameId = "match" | "quiz" | "listen" | "scramble" | "fill" | "challenge";
+export type GameId =
+  | "space"
+  | "island"
+  | "match"
+  | "quiz"
+  | "memory"
+  | "truefalse"
+  | "listen"
+  | "scramble"
+  | "hangman"
+  | "wordsearch"
+  | "fill"
+  | "sentence"
+  | "balloon"
+  | "challenge";
+
+/** Nhóm kỹ năng, dùng để lọc ở màn chọn trò chơi. */
+export type GameSkill = "adventure" | "meaning" | "spelling" | "context" | "speed";
 
 /** Kết quả của 1 lần trả lời (1 từ có thể xuất hiện nhiều lần, vd. ở Thử thách 60 giây). */
 export interface GameAnswer {
@@ -24,7 +41,8 @@ export interface GameProps {
   /** Toàn bộ từ có nghĩa, dùng để lấy đáp án nhiễu. */
   pool: VocabularyItem[];
   onFinish: (outcome: Omit<GameOutcome, "gameId">) => void;
-  onExit: () => void;
+  /** Hỏi lại rồi mới thoát; xong mà game vẫn còn trên màn hình nghĩa là người chơi chọn chơi tiếp. */
+  onExit: () => void | Promise<void>;
 }
 
 export interface GameStats {

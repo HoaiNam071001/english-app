@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { VocabularyItem } from "@/types";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { pop } from "../meta";
 import { GameAnswer, GameProps } from "../types";
 import { isPlainKey, shortMeaning, shuffle } from "../utils";
 import {
@@ -185,13 +186,13 @@ export const ScrambleGame = ({ words, onFinish, onExit }: GameProps) => {
     >
       <section
         aria-label={t("scramble.clueLabel")}
-        className="self-center w-full max-w-md rounded-xl p-6 text-center text-white bg-[linear-gradient(152deg,#7c2d12_0%,#9a3412_36%,#6b2410_68%,#2c1109_100%)]"
+        className="self-center w-full max-w-md rounded-3xl p-6 text-center game-panel shadow-lg"
       >
-        <div className="text-[13px] font-medium text-orange-100">{t("scramble.title")}</div>
+        <div className="text-[13px] font-medium">{t("scramble.title")}</div>
         <div className="text-[28px] leading-9 font-bold mt-1.5 break-words">
           {shortMeaning(word.meaning)}
         </div>
-        <div className="text-[13px] text-orange-200 mt-1.5">
+        <div className="text-[13px] mt-1.5">
           {word.partOfSpeech?.[0] ? `${word.partOfSpeech[0]} · ` : ""}
           {t("scramble.letters", { count: answerLetters.length })}
         </div>
@@ -221,7 +222,7 @@ export const ScrambleGame = ({ words, onFinish, onExit }: GameProps) => {
                 "w-11 h-14 sm:w-13 sm:h-15 rounded-lg border-2 text-2xl font-bold cursor-pointer disabled:cursor-default",
                 full && right && "border-green-300 bg-green-100 text-green-900 dark:border-green-500/40 dark:bg-green-500/15 dark:text-green-200",
                 full && !right && "border-red-300 bg-red-100 text-red-900 dark:border-red-500/40 dark:bg-red-500/15 dark:text-red-200",
-                !full && has && "border-primary bg-primary/15",
+                !full && has && pop(tileIdx).tile,
                 !has && "border-dashed bg-background",
               )}
             >
@@ -240,7 +241,7 @@ export const ScrambleGame = ({ words, onFinish, onExit }: GameProps) => {
       <div
         role="group"
         aria-label={t("scramble.tilesLabel")}
-        className="self-center w-full max-w-xl flex flex-wrap justify-center gap-2.5 p-5 rounded-xl bg-muted"
+        className="self-center w-full max-w-xl flex flex-wrap justify-center gap-2.5 p-5 rounded-3xl border game-tint"
       >
         {tiles.map((ch, i) => {
           const used = placed.includes(i);
@@ -251,10 +252,10 @@ export const ScrambleGame = ({ words, onFinish, onExit }: GameProps) => {
               disabled={used || solved}
               onClick={() => pickTile(i)}
               className={cn(
-                "size-13 rounded-lg border-[1.5px] text-[22px] font-bold transition-transform motion-reduce:transition-none",
+                "size-13 rounded-xl border-2 text-[22px] font-bold transition-transform motion-reduce:transition-none",
                 used
                   ? "bg-muted text-muted-foreground/50 border-transparent"
-                  : "bg-card shadow-xs cursor-pointer hover:-translate-y-0.5 hover:border-primary",
+                  : cn("shadow-xs cursor-pointer hover:-translate-y-0.5", pop(i).tile, pop(i).hover),
               )}
             >
               {ch}

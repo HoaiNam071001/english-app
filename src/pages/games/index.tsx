@@ -8,28 +8,47 @@ import { useTopics } from "@/hooks/useTopics";
 import { useVocabulary } from "@/hooks/useVocabulary";
 import { appShellSkeleton } from "@/lib/skeleton";
 import { VocabularyItem } from "@/types";
-import { ComponentType, useCallback, useEffect, useMemo, useState } from "react";
+import { ComponentType, lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { BalloonGame } from "./components/BalloonGame";
 import { FillBlankGame } from "./components/FillBlankGame";
 import { ALL_TOPICS, GameHub, GameSettings } from "./components/GameHub";
 import { GameResult } from "./components/GameResult";
+import { HangmanGame } from "./components/HangmanGame";
 import { ListenGame } from "./components/ListenGame";
 import { MatchGame } from "./components/MatchGame";
+import { MemoryGame } from "./components/MemoryGame";
 import { QuizGame } from "./components/QuizGame";
 import { ScrambleGame } from "./components/ScrambleGame";
+import { SentenceGame } from "./components/SentenceGame";
+import { TrueFalseGame } from "./components/TrueFalseGame";
+import { WordSearchGame } from "./components/WordSearchGame";
+import "./games.css";
 import { getGameMeta } from "./meta";
 import { GameId, GameOutcome, GameProps } from "./types";
 import { useGameStats } from "./useGameStats";
 import { buildSession, hasMeaning } from "./utils";
 
+// Tải riêng khi mở: trò 3D kéo theo thư viện three.js khá nặng
+const SpaceGame = lazy(() => import("./adventure/space/SpaceGame"));
+const IslandGame = lazy(() => import("./adventure/island/IslandGame"));
+
 const ChallengeGame = (p: GameProps) => <QuizGame {...p} challenge />;
 
 const GAME_COMPONENTS: Record<GameId, ComponentType<GameProps>> = {
+  space: SpaceGame,
+  island: IslandGame,
   match: MatchGame,
   quiz: QuizGame,
+  memory: MemoryGame,
+  truefalse: TrueFalseGame,
   listen: ListenGame,
   scramble: ScrambleGame,
+  hangman: HangmanGame,
+  wordsearch: WordSearchGame,
   fill: FillBlankGame,
+  sentence: SentenceGame,
+  balloon: BalloonGame,
   challenge: ChallengeGame,
 };
 
@@ -60,6 +79,11 @@ const GamesContent = () => {
     // chỉ tải 1 lần khi vào trang / đổi tài khoản (dùng cache nếu đã có)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userProfile?.id]);
+
+  // Vùng cuộn là <main> của AppLayout: đổi màn thì về đầu trang, kẻo game mở ra ở giữa
+  useEffect(() => {
+    document.querySelector("main")?.scrollTo(0, 0);
+  }, [screen]);
 
   const changeSettings = (s: GameSettings) => {
     setSettings(s);
@@ -128,13 +152,15 @@ const GamesContent = () => {
   if (screen.name === "play") {
     const Game = GAME_COMPONENTS[screen.game];
     return (
-      <Game
-        key={screen.run}
-        words={screen.words}
-        pool={pool}
-        onFinish={onFinish!}
-        onExit={exitGame}
-      />
+      <Suspense fallback={<SkeletonBox instance={appShellSkeleton} className="h-full" />}>
+        <Game
+          key={screen.run}
+          words={screen.words}
+          pool={pool}
+          onFinish={onFinish!}
+          onExit={exitGame}
+        />
+      </Suspense>
     );
   }
 

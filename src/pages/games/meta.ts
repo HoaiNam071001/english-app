@@ -1,21 +1,31 @@
 import { VocabularyItem } from "@/types";
 import {
+  Blocks,
+  Flower2,
+  Grid3x3,
   Headphones,
   LayoutGrid,
   ListChecks,
   LucideIcon,
+  PartyPopper,
+  Rocket,
   Shuffle,
+  SquareStack,
   TextCursorInput,
+  ThumbsUp,
+  TreePalm,
   Zap,
 } from "lucide-react";
-import { GameId } from "./types";
-import { findBlank, hasMeaning, isScramblable } from "./utils";
+import { CSSProperties } from "react";
+import { GameId, GameSkill } from "./types";
+import { findBlank, hasMeaning, isGridWord, isScramblable, sentenceTokens } from "./utils";
 
 export interface GameMeta {
   id: GameId;
   icon: LucideIcon;
-  /** Màu chip icon, cùng kiểu với TOPIC_COLORS (Tailwind -100 / -700, dark -500/10 / -400). */
-  chip: string;
+  skill: GameSkill;
+  /** Màu riêng: [nhạt, chính, đậm]. Tông đậm phải đủ tương phản với chữ trắng. */
+  colors: [string, string, string];
   /** Từ nào chơi được game này. */
   eligible: (w: VocabularyItem) => boolean;
   /** Số từ tối thiểu trong lượt. */
@@ -26,49 +36,127 @@ export interface GameMeta {
 
 export const GAMES: GameMeta[] = [
   {
+    id: "space",
+    icon: Rocket,
+    skill: "adventure",
+    colors: ["#22d3ee", "#7c3aed", "#5b21b6"],
+    eligible: hasMeaning,
+    minWords: 4,
+    minPool: 4,
+  },
+  {
+    id: "island",
+    icon: TreePalm,
+    skill: "adventure",
+    colors: ["#fde047", "#16a34a", "#15803d"],
+    eligible: hasMeaning,
+    minWords: 4,
+    minPool: 4,
+  },
+  {
     id: "match",
     icon: LayoutGrid,
-    chip: "bg-orange-100 text-orange-700 dark:bg-orange-500/10 dark:text-orange-400",
+    skill: "meaning",
+    colors: ["#fb923c", "#f97316", "#c2410c"],
     eligible: hasMeaning,
     minWords: 2,
     minPool: 2,
   },
   {
-    id: "quiz",
-    icon: ListChecks,
-    chip: "bg-blue-100 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400",
+    id: "balloon",
+    icon: PartyPopper,
+    skill: "speed",
+    colors: ["#38bdf8", "#0284c7", "#0369a1"],
     eligible: hasMeaning,
     minWords: 1,
     minPool: 4,
   },
   {
-    id: "listen",
-    icon: Headphones,
-    chip: "bg-teal-100 text-teal-700 dark:bg-teal-500/10 dark:text-teal-400",
-    eligible: (w) => hasMeaning(w) && /[a-z]/i.test(w.text),
-    minWords: 1,
-    minPool: 1,
+    id: "memory",
+    icon: SquareStack,
+    skill: "meaning",
+    colors: ["#818cf8", "#4f46e5", "#4338ca"],
+    eligible: hasMeaning,
+    minWords: 2,
+    minPool: 2,
   },
   {
-    id: "scramble",
-    icon: Shuffle,
-    chip: "bg-violet-100 text-violet-700 dark:bg-violet-500/10 dark:text-violet-400",
+    id: "hangman",
+    icon: Flower2,
+    skill: "spelling",
+    colors: ["#fb7185", "#e11d48", "#be123c"],
     eligible: (w) => hasMeaning(w) && isScramblable(w),
     minWords: 1,
     minPool: 1,
   },
   {
+    id: "wordsearch",
+    icon: Grid3x3,
+    skill: "spelling",
+    colors: ["#a3e635", "#65a30d", "#4d7c0f"],
+    eligible: (w) => hasMeaning(w) && isGridWord(w),
+    minWords: 2,
+    minPool: 2,
+  },
+  {
+    id: "sentence",
+    icon: Blocks,
+    skill: "context",
+    colors: ["#e879f9", "#c026d3", "#a21caf"],
+    eligible: (w) => hasMeaning(w) && !!sentenceTokens(w),
+    minWords: 1,
+    minPool: 1,
+  },
+  {
+    id: "quiz",
+    icon: ListChecks,
+    skill: "meaning",
+    colors: ["#60a5fa", "#2563eb", "#1d4ed8"],
+    eligible: hasMeaning,
+    minWords: 1,
+    minPool: 4,
+  },
+  {
+    id: "truefalse",
+    icon: ThumbsUp,
+    skill: "meaning",
+    colors: ["#34d399", "#059669", "#047857"],
+    eligible: hasMeaning,
+    minWords: 1,
+    minPool: 2,
+  },
+  {
     id: "fill",
     icon: TextCursorInput,
-    chip: "bg-pink-100 text-pink-700 dark:bg-pink-500/10 dark:text-pink-400",
+    skill: "context",
+    colors: ["#f472b6", "#db2777", "#be185d"],
     eligible: (w) => hasMeaning(w) && !!findBlank(w),
     minWords: 1,
     minPool: 4,
   },
   {
+    id: "scramble",
+    icon: Shuffle,
+    skill: "spelling",
+    colors: ["#a78bfa", "#7c3aed", "#6d28d9"],
+    eligible: (w) => hasMeaning(w) && isScramblable(w),
+    minWords: 1,
+    minPool: 1,
+  },
+  {
+    id: "listen",
+    icon: Headphones,
+    skill: "spelling",
+    colors: ["#2dd4bf", "#0d9488", "#0f766e"],
+    eligible: (w) => hasMeaning(w) && /[a-z]/i.test(w.text),
+    minWords: 1,
+    minPool: 1,
+  },
+  {
     id: "challenge",
     icon: Zap,
-    chip: "bg-primary text-primary-foreground",
+    skill: "speed",
+    colors: ["#fbbf24", "#dc2626", "#b91c1c"],
     eligible: hasMeaning,
     minWords: 4,
     minPool: 4,
@@ -77,13 +165,63 @@ export const GAMES: GameMeta[] = [
 
 export const getGameMeta = (id: GameId) => GAMES.find((g) => g.id === id)!;
 
+/** Gắn màu của game lên 1 khối; các class .game-* trong games.css sẽ dùng theo. */
+export const gameVars = (id: GameId) => {
+  const [from, to, strong] = getGameMeta(id).colors;
+  return { "--g-from": from, "--g-to": to, "--g-strong": strong } as CSSProperties;
+};
+
+/**
+ * Bảng màu cho các ô đứng cạnh nhau (đáp án, cặp đã ghép, từ đã tìm thấy, cánh hoa…).
+ * 4 màu đầu dùng cho đáp án nên tránh xanh lá / đỏ, kẻo nhầm với đúng / sai.
+ */
+export const POP = [
+  {
+    hex: "#38bdf8",
+    tile: "border-sky-300 bg-sky-50 text-sky-950 dark:border-sky-500/40 dark:bg-sky-500/15 dark:text-sky-100",
+    hover: "hover:border-sky-500 hover:bg-sky-100 dark:hover:bg-sky-500/25",
+    solid: "bg-sky-700 text-white",
+  },
+  {
+    hex: "#a78bfa",
+    tile: "border-violet-300 bg-violet-50 text-violet-950 dark:border-violet-500/40 dark:bg-violet-500/15 dark:text-violet-100",
+    hover: "hover:border-violet-500 hover:bg-violet-100 dark:hover:bg-violet-500/25",
+    solid: "bg-violet-700 text-white",
+  },
+  {
+    hex: "#fbbf24",
+    tile: "border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-100",
+    hover: "hover:border-amber-500 hover:bg-amber-100 dark:hover:bg-amber-500/25",
+    solid: "bg-amber-700 text-white",
+  },
+  {
+    hex: "#f472b6",
+    tile: "border-pink-300 bg-pink-50 text-pink-950 dark:border-pink-500/40 dark:bg-pink-500/15 dark:text-pink-100",
+    hover: "hover:border-pink-500 hover:bg-pink-100 dark:hover:bg-pink-500/25",
+    solid: "bg-pink-700 text-white",
+  },
+  {
+    hex: "#2dd4bf",
+    tile: "border-teal-300 bg-teal-50 text-teal-950 dark:border-teal-500/40 dark:bg-teal-500/15 dark:text-teal-100",
+    hover: "hover:border-teal-500 hover:bg-teal-100 dark:hover:bg-teal-500/25",
+    solid: "bg-teal-700 text-white",
+  },
+  {
+    hex: "#fb923c",
+    tile: "border-orange-300 bg-orange-50 text-orange-950 dark:border-orange-500/40 dark:bg-orange-500/15 dark:text-orange-100",
+    hover: "hover:border-orange-500 hover:bg-orange-100 dark:hover:bg-orange-500/25",
+    solid: "bg-orange-700 text-white",
+  },
+] as const;
+
+export const pop = (i: number) => POP[i % POP.length];
+
 /** Trạng thái đúng / sai / đang chọn dùng chung cho mọi ô đáp án. */
 export const ANSWER_STATE = {
-  idle: "border-border bg-card hover:border-primary/60",
   selected: "border-primary bg-primary/15 text-foreground",
   correct:
-    "border-green-300 bg-green-100 text-green-900 dark:border-green-500/40 dark:bg-green-500/15 dark:text-green-200",
+    "border-green-500 bg-green-100 text-green-900 dark:border-green-500/60 dark:bg-green-500/20 dark:text-green-100",
   wrong:
-    "border-red-300 bg-red-100 text-red-900 dark:border-red-500/40 dark:bg-red-500/15 dark:text-red-200",
+    "border-red-400 bg-red-100 text-red-900 dark:border-red-500/60 dark:bg-red-500/20 dark:text-red-100",
   muted: "border-border bg-card text-muted-foreground",
 } as const;

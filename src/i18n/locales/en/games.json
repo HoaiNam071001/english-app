@@ -12,6 +12,62 @@
     "listenTo": "Listen to “{{word}}”"
   },
   "game": {
+    "space": {
+      "name": "Word Starship",
+      "meta": "3D · 5 planets · 3 lives",
+      "desc": "Fly your ship past asteroids, grab gems, then dive through the gate with the right answer. Every planet is faster and tougher.",
+      "tags": ["Reflexes", "Listening", "Context"],
+      "needs": "Needs at least 4 words with a meaning"
+    },
+    "island": {
+      "name": "Adventure Island",
+      "meta": "2D · 5 islands · boss fights",
+      "desc": "Run and jump with a little fox, stomp slimes and grab coins. Answer questions to open gates and beat the Slime King.",
+      "tags": ["Explore", "All question types"],
+      "needs": "Needs at least 4 words with a meaning"
+    },
+    "balloon": {
+      "name": "Balloon pop",
+      "meta": "Medium · about 3 min",
+      "desc": "Four balloons rise with four words. Pop the right one before it floats away; streaks make them faster.",
+      "tags": ["Reflexes", "Recall"],
+      "needs": "Needs at least 1 word with a meaning"
+    },
+    "memory": {
+      "name": "Memory cards",
+      "meta": "Easy · about 4 min",
+      "desc": "Flip one English card and one Vietnamese card to find matching pairs. Each English card is read aloud.",
+      "tags": ["Memory", "Meaning"],
+      "needs": "Needs at least 2 words with a meaning"
+    },
+    "hangman": {
+      "name": "Flower guess",
+      "meta": "Medium · about 5 min",
+      "desc": "Read the meaning and guess the word letter by letter. Each miss drops a petal, so save the flower!",
+      "tags": ["Spelling", "Word shape"],
+      "needs": "Needs words of 3–18 letters, no digits or symbols"
+    },
+    "wordsearch": {
+      "name": "Word search",
+      "meta": "Medium · about 6 min",
+      "desc": "English words hide in the letter grid and their Vietnamese meanings are your only clues. Drag to circle them.",
+      "tags": ["Word shape", "Recall"],
+      "needs": "Needs at least 2 words of 3–10 letters"
+    },
+    "sentence": {
+      "name": "Sentence builder",
+      "meta": "Hard · about 6 min",
+      "desc": "Your example sentences are cut into colourful pieces. Put them back in order, then hear the sentence.",
+      "tags": ["Grammar", "Usage"],
+      "needs": "Needs words with an example of 3–14 words"
+    },
+    "truefalse": {
+      "name": "True or false",
+      "meta": "Easy · about 2 min",
+      "desc": "One word, one meaning: do they match? Decide fast with ← and →.",
+      "tags": ["Meaning", "Speed"],
+      "needs": "Needs at least 1 word with a meaning"
+    },
     "match": {
       "name": "Match pairs",
       "meta": "Easy · about 2 min",
@@ -71,6 +127,16 @@
     "count": "Words",
     "preferWeak": "Prefer unlearned & often-missed words",
     "summary": "{{count}} matching words · {{unlearned}} not learned yet",
+    "skillLabel": "Filter games by skill",
+    "skill": {
+      "all": "All games",
+      "adventure": "Adventure",
+      "meaning": "Meaning",
+      "spelling": "Listening & spelling",
+      "context": "Context",
+      "speed": "Speed"
+    },
+    "badge": { "space": "3D adventure", "island": "2D adventure" },
     "gamesLabel": "Games",
     "allUsable_one": "Works with {{count}} word",
     "allUsable_other": "Works with all {{count}} words",
@@ -79,7 +145,6 @@
     "needPool_other": "Needs at least {{count}} words with a meaning",
     "best": "Best: {{count}} pts",
     "play": "Play",
-    "start": "Start",
     "emptyTitle": "No words to play with yet",
     "emptyText": "Games use the words you saved (they need a meaning). Add a few words or pick another topic.",
     "goVocab": "Go to My Vocabulary",
@@ -150,6 +215,110 @@
     "hint": "Show the meaning (−{{points}} pts)",
     "hintShown": "The missing word means: {{meaning}}",
     "wrong": "Not quite, you picked “{{given}}”"
+  },
+  "level": {
+    "pick": "Choose a level",
+    "stars": "{{count}}/3 stars",
+    "questions_one": "{{count}} question",
+    "questions_other": "{{count}} questions",
+    "locked": "Clear the previous level first",
+    "subtitle": "Level {{level}} · {{name}}",
+    "progress": "Cleared {{done}}/{{total}}",
+    "won": "Level {{level}} cleared!",
+    "lost": "Out of lives!",
+    "missed": "Words to work on",
+    "next": "Next level",
+    "retry": "Play this level again",
+    "finish": "See results",
+    "pause": "Pause",
+    "resume": "Resume",
+    "paused": "Paused",
+    "mute": "Mute sound effects",
+    "unmute": "Unmute sound effects"
+  },
+  "ask": {
+    "word": "Which English word means this?",
+    "meaning": "What does this word mean?",
+    "listen": "Which word did you hear?",
+    "fill": "Which word fits the gap?",
+    "image": "Which word is this picture?",
+    "replay": "Listen again",
+    "right": "Correct!",
+    "wrong": "Not quite, this word will come back",
+    "continue": "Continue · Enter"
+  },
+  "space": {
+    "mapTitle": "Which planet are you flying to?",
+    "help": "Use ← → (or swipe) to switch lanes, or 1–3 to jump to a lane. Dodge asteroids and fly through the gate with the right answer. Press P to pause.",
+    "left": "Move left",
+    "right": "Move right",
+    "noWebgl": "3D graphics (WebGL) are off in this browser, so this game can't run. Try another browser, or play Adventure Island.",
+    "world": {
+      "neon": "Neon City",
+      "candy": "Candy Desert",
+      "ice": "Ice Planet",
+      "lava": "Fire Valley",
+      "galaxy": "Galaxy's Edge"
+    }
+  },
+  "island": {
+    "mapTitle": "Choose an island to explore",
+    "help": "Use ← → to run and Space or ↑ to jump; press again in the air to double jump. Land on monsters to beat them, and avoid spikes and pits. Press P to pause.",
+    "jump": "Jump",
+    "gateAsk": "Answer to open the gate",
+    "bossAsk": "Answer right to hit the Slime King",
+    "world": {
+      "meadow": "Green Meadow",
+      "desert": "Sunset Desert",
+      "snow": "Snow Island",
+      "forest": "Night Mushroom Forest",
+      "volcano": "Volcano"
+    }
+  },
+  "memory": {
+    "title": "Find the matching pairs",
+    "help": "Flip one EN card and one VI card. Remember where they are to use fewer flips.",
+    "flips_one": "{{count}} flip",
+    "flips_other": "{{count}} flips",
+    "back": { "en": "English card {{n}}, face down", "vi": "Vietnamese card {{n}}, face down" }
+  },
+  "truefalse": {
+    "title": "Do this word and meaning match?",
+    "true": "True",
+    "false": "False",
+    "keys": "← for False · → for True"
+  },
+  "balloon": {
+    "ask": "Pop the balloon that means",
+    "escaped": "It floated away! This word will come back next round",
+    "keys": "Click a balloon or press 1–4"
+  },
+  "hangman": {
+    "title": "Guess the English word that means",
+    "petals_one": "{{count}} petal left",
+    "petals_other": "{{count}} petals left",
+    "keyboard": "Letters",
+    "lost": "No petals left, it was “{{word}}”",
+    "help": "Click a letter or type it. Pink keys are vowels."
+  },
+  "wordsearch": {
+    "title": "Find the English words by meaning",
+    "help": "Drag from the first letter to the last, or tap both ends. Words run across, down or diagonally.",
+    "board": "Letter grid",
+    "progress": "Found {{done}}/{{total}}",
+    "hint": "First letter (−{{points}})",
+    "reveal": "Show answers",
+    "next": "Next grid",
+    "finish": "See results"
+  },
+  "sentence": {
+    "title": "Rebuild the sentence that uses",
+    "answer": "Your sentence",
+    "empty": "Tap the pieces below in the right order",
+    "chips": "Sentence pieces",
+    "hint": "Next piece (−{{points}})",
+    "almost": "Almost! The red pieces are in the wrong place. Tap to remove them and try once more.",
+    "wrong": "The sentence is: {{sentence}}"
   },
   "feedback": {
     "correct": "Correct! +{{points}} pts",

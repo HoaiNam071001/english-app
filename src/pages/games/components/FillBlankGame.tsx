@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { Lightbulb } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ANSWER_STATE } from "../meta";
+import { ANSWER_STATE, pop } from "../meta";
 import { GameAnswer, GameProps } from "../types";
 import { findBlank, isPlainKey, pickDistractors, shortMeaning, shuffle } from "../utils";
 import { AnswerFeedback, GameShell, KeyHint, StatPill, StreakPill } from "./GameShell";
@@ -120,7 +120,7 @@ export const FillBlankGame = ({ words, pool, onFinish, onExit }: GameProps) => {
 
       <section
         aria-label={t("fill.sentenceLabel")}
-        className="flashcard-face-surface rounded-xl border p-6 sm:p-7 flex flex-col gap-4"
+        className="game-tint rounded-3xl border-2 p-6 sm:p-7 flex flex-col gap-4"
       >
         {!!word.partOfSpeech?.length && (
           <div className="flex flex-wrap gap-2">
@@ -174,17 +174,17 @@ export const FillBlankGame = ({ words, pool, onFinish, onExit }: GameProps) => {
               disabled={!!picked}
               onClick={() => answer(o.id)}
               className={cn(
-                "flex items-center justify-center gap-2.5 min-h-14 px-3.5 py-2.5 rounded-xl border-[1.5px] text-[17px] font-medium cursor-pointer disabled:cursor-default break-all",
+                "flex items-center justify-center gap-2.5 min-h-14 px-3.5 py-2.5 rounded-xl border-2 text-[17px] font-medium cursor-pointer disabled:cursor-default break-all",
                 isRight
                   ? ANSWER_STATE.correct
                   : isWrong
                     ? ANSWER_STATE.wrong
                     : picked
                       ? ANSWER_STATE.muted
-                      : ANSWER_STATE.idle,
+                      : cn(pop(i).tile, pop(i).hover),
               )}
             >
-              <KeyHint tone={isRight ? "correct" : isWrong ? "wrong" : undefined}>{i + 1}</KeyHint>
+              <KeyHint tone={isRight ? "correct" : isWrong ? "wrong" : undefined} index={i}>{i + 1}</KeyHint>
               {o.label}
             </button>
           );

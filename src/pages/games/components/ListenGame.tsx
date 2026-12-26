@@ -143,7 +143,7 @@ export const ListenGame = ({ words, onFinish, onExit }: GameProps) => {
           type="button"
           onClick={() => play()}
           aria-label={t("listen.play")}
-          className="brand-gradient size-26 rounded-full text-white flex items-center justify-center cursor-pointer shadow-[var(--shadow-glow)] hover:brightness-110 active:scale-95 transition motion-reduce:transition-none"
+          className="game-panel size-26 rounded-full flex items-center justify-center cursor-pointer shadow-lg hover:brightness-110 active:scale-95 transition motion-reduce:transition-none"
         >
           <Volume2 className="size-11" />
         </button>
@@ -160,7 +160,7 @@ export const ListenGame = ({ words, onFinish, onExit }: GameProps) => {
               className={cn(
                 "min-h-8 px-2.5 rounded-full border text-xs font-semibold uppercase cursor-pointer",
                 accent === a
-                  ? "border-primary bg-primary/15 text-orange-800 dark:text-orange-300"
+                  ? "game-solid border-transparent"
                   : "bg-background text-muted-foreground",
               )}
             >

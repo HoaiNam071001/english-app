@@ -4,7 +4,7 @@ import { VocabularyItem } from "@/types";
 import { Clock, Flame, Volume2, X } from "lucide-react";
 import { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { getGameMeta } from "../meta";
+import { gameVars, getGameMeta, pop } from "../meta";
 import { GameId } from "../types";
 import { speakWord } from "../speech";
 import { formatDuration, phoneticText, shortMeaning } from "../utils";
@@ -17,6 +17,8 @@ interface GameShellProps {
   total?: number;
   progressLabel?: string;
   right?: ReactNode;
+  /** normal: cột đọc; wide: bảng rộng; stage: sân chơi phủ hết phần còn lại của màn hình. */
+  width?: "normal" | "wide" | "stage";
   onExit: () => void;
   children: ReactNode;
 }
@@ -28,6 +30,7 @@ export const GameShell = ({
   total,
   progressLabel,
   right,
+  width = "normal",
   onExit,
   children,
 }: GameShellProps) => {
@@ -37,9 +40,9 @@ export const GameShell = ({
   const pct = total ? Math.round(((current ?? 0) / total) * 100) : 0;
 
   return (
-    <div className="flex flex-col min-h-full">
+    <div style={gameVars(gameId)} className="game-wash -mx-4 px-4 flex flex-col min-h-full">
       <div className="sticky top-0 z-10 -mx-4 px-4 bg-background/95 backdrop-blur border-b">
-        <div className="max-w-5xl mx-auto py-2 flex flex-wrap items-center gap-x-5 gap-y-2 min-h-14">
+        <div className="max-w-6xl mx-auto py-2 flex flex-wrap items-center gap-x-5 gap-y-2 min-h-14">
           <Button
             variant="outline"
             size="icon-lg"
@@ -49,13 +52,8 @@ export const GameShell = ({
             <X />
           </Button>
           <div className="flex items-center gap-2.5">
-            <div
-              className={cn(
-                "size-8 rounded-md flex items-center justify-center",
-                meta.chip,
-              )}
-            >
-              <Icon className="size-4.5" />
+            <div className="game-solid size-9 rounded-lg flex items-center justify-center">
+              <Icon className="size-5" />
             </div>
             <div>
               <div className="text-base font-semibold leading-5">
@@ -76,14 +74,14 @@ export const GameShell = ({
                 <span>{pct}%</span>
               </div>
               <div
-                className="h-2 rounded-full bg-muted overflow-hidden"
+                className="h-2.5 rounded-full bg-muted overflow-hidden"
                 role="progressbar"
                 aria-valuemin={0}
                 aria-valuemax={total}
                 aria-valuenow={current}
               >
                 <div
-                  className="h-full rounded-full bg-primary transition-[width] duration-300 motion-reduce:transition-none"
+                  className="game-gradient h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none"
                   style={{ width: `${pct}%` }}
                 />
               </div>
@@ -94,7 +92,16 @@ export const GameShell = ({
           {right && <div className="flex flex-wrap gap-2">{right}</div>}
         </div>
       </div>
-      <div className="flex-1 w-full max-w-3xl mx-auto py-8 flex flex-col gap-5">
+      <div
+        className={cn(
+          "flex-1",
+          width === "stage"
+            ? "relative -mx-4 min-h-110 overflow-hidden"
+            : "w-full mx-auto py-8 flex flex-col gap-5",
+          width === "normal" && "max-w-3xl",
+          width === "wide" && "max-w-6xl",
+        )}
+      >
         {children}
       </div>
     </div>
@@ -151,7 +158,7 @@ export const SpeakButton = ({
     <Button
       variant="outline"
       size="icon-lg"
-      className={cn("rounded-full text-primary", className)}
+      className={cn("rounded-full text-foreground", className)}
       onClick={() => speakWord(word)}
       aria-label={t("shell.listenTo", { word: word.text })}
     >
@@ -202,18 +209,20 @@ export const AnswerFeedback = ({
   );
 };
 
-/** Nhãn phím tắt nhỏ trong ô đáp án. */
+/** Nhãn phím tắt nhỏ trong ô đáp án; `index` cho màu riêng của ô đó. */
 export const KeyHint = ({
   children,
   tone,
+  index,
 }: {
   children: ReactNode;
   tone?: "correct" | "wrong";
+  index: number;
 }) => (
   <span
     className={cn(
       "size-7 shrink-0 rounded-md flex items-center justify-center text-[13px] font-semibold",
-      !tone && "bg-muted text-foreground/80",
+      !tone && pop(index).solid,
       tone === "correct" && "bg-green-700 text-white",
       tone === "wrong" && "bg-red-700 text-white",
     )}

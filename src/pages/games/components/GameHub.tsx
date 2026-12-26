@@ -4,12 +4,13 @@ import { cn } from "@/lib/utils";
 import { TopicItem, VocabularyItem } from "@/types";
 import { Check, Flame, RotateCcw } from "lucide-react";
 import moment from "moment";
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { GAMES, GameMeta } from "../meta";
-import { GameId, GameStats } from "../types";
+import { GAMES, GameMeta, gameVars } from "../meta";
+import { GameId, GameSkill, GameStats } from "../types";
 import { shortMeaning } from "../utils";
+import { GameArt } from "./GameArt";
 
 export interface GameSettings {
   topicId: string;
@@ -19,6 +20,7 @@ export interface GameSettings {
 
 export const ALL_TOPICS = "all";
 const COUNTS = [10, 20, 30];
+const SKILLS: (GameSkill | "all")[] = ["all", "adventure", "meaning", "spelling", "context", "speed"];
 
 interface GameHubProps {
   topics: TopicItem[];
@@ -68,8 +70,8 @@ const StatCard = ({
   value: string;
   label: string;
 }) => (
-  <div className="flex items-center gap-3 min-w-40 rounded-xl border bg-card px-4 py-3">
-    <div className={cn("size-9 rounded-lg flex items-center justify-center [&_svg]:size-4.5", tone)}>
+  <div className="flex items-center gap-3 min-w-40 rounded-2xl border bg-card px-4 py-3">
+    <div className={cn("size-10 rounded-xl flex items-center justify-center text-white [&_svg]:size-5", tone)}>
       {icon}
     </div>
     <div>
@@ -90,6 +92,7 @@ export const GameHub = ({
   onStart,
 }: GameHubProps) => {
   const { t } = useTranslation("games");
+  const [skill, setSkill] = useState<GameSkill | "all">("all");
   const set = (patch: Partial<GameSettings>) => onSettingsChange({ ...settings, ...patch });
 
   const yesterday = moment().subtract(1, "day").format("YYYY-MM-DD");
@@ -122,19 +125,19 @@ export const GameHub = ({
         <div className="flex flex-wrap gap-3">
           <StatCard
             icon={<Flame />}
-            tone="bg-orange-100 text-orange-700 dark:bg-orange-500/10 dark:text-orange-400"
+            tone="bg-linear-to-br from-amber-500 to-orange-600"
             value={t("hub.days", { count: streak })}
             label={t("hub.streak")}
           />
           <StatCard
             icon={<Check />}
-            tone="bg-green-100 text-green-700 dark:bg-green-500/10 dark:text-green-400"
+            tone="bg-linear-to-br from-emerald-500 to-green-700"
             value={t("hub.words", { count: stats.today.words })}
             label={t("hub.today")}
           />
           <StatCard
             icon={<RotateCcw />}
-            tone="bg-red-100 text-red-700 dark:bg-red-500/10 dark:text-red-400"
+            tone="bg-linear-to-br from-pink-500 to-rose-600"
             value={t("hub.words", { count: weakWords.length })}
             label={t("hub.toReview")}
           />
@@ -191,79 +194,83 @@ export const GameHub = ({
           </Button>
         </div>
       ) : (
-        <section aria-label={t("hub.gamesLabel")} className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4">
-          {GAMES.map((g) => {
-            const Icon = g.icon;
-            const a = availability(g);
-            const dark = g.id === "challenge";
-            const best = stats.best[g.id];
-            return (
-              <article
-                key={g.id}
-                className={cn(
-                  "rounded-xl border p-6 flex flex-col gap-3 shadow-sm transition-shadow motion-reduce:transition-none hover:shadow-[var(--shadow-card)]",
-                  dark ? "bg-slate-800 border-slate-800 text-slate-50 dark:bg-card dark:border-border" : "bg-card",
-                )}
-              >
-                <div className="flex items-center gap-3">
-                  <div className={cn("size-11 rounded-xl flex items-center justify-center", g.chip)}>
-                    <Icon className="size-5.5" />
+        <section aria-label={t("hub.gamesLabel")} className="flex flex-col gap-4">
+          <div role="group" aria-label={t("hub.skillLabel")} className="flex flex-wrap gap-2">
+            {SKILLS.map((k) => (
+              <Chip key={k} on={skill === k} onClick={() => setSkill(k)}>
+                {t(`hub.skill.${k}`)}
+              </Chip>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+            {GAMES.filter((g) => skill === "all" || g.skill === skill).map((g) => {
+              const Icon = g.icon;
+              const a = availability(g);
+              const best = stats.best[g.id];
+              // Trò phiêu lưu là thẻ lớn: 2 thẻ một hàng, các trò còn lại 3 thẻ một hàng
+              const big = g.skill === "adventure";
+              return (
+                <article
+                  key={g.id}
+                  style={gameVars(g.id)}
+                  className={cn(
+                    "game-card flex flex-col overflow-hidden rounded-2xl border bg-card shadow-sm",
+                    big ? "lg:col-span-3" : "lg:col-span-2",
+                  )}
+                >
+                  <div className={cn("game-gradient relative flex justify-center", big ? "h-48" : "h-32")}>
+                    <GameArt id={g.id} className="h-full py-2" />
+                    {big && (
+                      <span className="absolute top-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs font-bold text-white">
+                        {t(`hub.badge.${g.id}`)}
+                      </span>
+                    )}
+                    {!!best && (
+                      <span className="absolute top-3 right-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">
+                        {t("hub.best", { count: best })}
+                      </span>
+                    )}
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <h2 className="text-[17px] font-bold">{t(`game.${g.id}.name`)}</h2>
-                    <div className={cn("text-xs", dark ? "text-slate-300" : "text-muted-foreground")}>
-                      {t(`game.${g.id}.meta`)}
+                  <div className="flex flex-1 flex-col gap-3 p-5">
+                    <div className="flex items-center gap-3">
+                      <div className="game-solid size-10 shrink-0 rounded-xl flex items-center justify-center">
+                        <Icon className="size-5" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <h2 className="text-[17px] font-bold">{t(`game.${g.id}.name`)}</h2>
+                        <div className="text-xs text-muted-foreground">{t(`game.${g.id}.meta`)}</div>
+                      </div>
+                    </div>
+                    <p className="text-sm leading-relaxed text-foreground/80">{t(`game.${g.id}.desc`)}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {(t(`game.${g.id}.tags`, { returnObjects: true }) as string[]).map((tag) => (
+                        <span key={tag} className="game-tint rounded-full border px-2.5 py-0.5 text-xs">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="mt-auto flex items-center justify-between gap-3 pt-1">
+                      <span
+                        className={cn(
+                          "text-xs",
+                          a.blocked
+                            ? "text-red-700 dark:text-red-400"
+                            : a.partial
+                              ? "text-amber-700 dark:text-amber-400"
+                              : "text-green-700 dark:text-green-400",
+                        )}
+                      >
+                        {a.note}
+                      </span>
+                      <Button size="lg" className="game-solid" disabled={a.blocked} onClick={() => onStart(g.id)}>
+                        {t("hub.play")}
+                      </Button>
                     </div>
                   </div>
-                </div>
-                <p className={cn("text-sm leading-relaxed", dark ? "text-slate-200" : "text-foreground/80")}>
-                  {t(`game.${g.id}.desc`)}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {(t(`game.${g.id}.tags`, { returnObjects: true }) as string[]).map((tag) => (
-                    <span
-                      key={tag}
-                      className={cn(
-                        "text-xs px-2.5 py-0.5 rounded-full",
-                        dark ? "bg-slate-700 text-slate-100" : "bg-muted text-foreground/80",
-                      )}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                  {!!best && (
-                    <span
-                      className={cn(
-                        "text-xs px-2.5 py-0.5 rounded-full",
-                        dark ? "bg-slate-700 text-slate-100" : "bg-muted text-foreground/80",
-                      )}
-                    >
-                      {t("hub.best", { count: best })}
-                    </span>
-                  )}
-                </div>
-                <div className="mt-auto pt-1 flex items-center justify-between gap-3">
-                  <span
-                    className={cn(
-                      "text-xs",
-                      dark
-                        ? "text-slate-300"
-                        : a.blocked
-                          ? "text-red-700 dark:text-red-400"
-                          : a.partial
-                            ? "text-amber-700 dark:text-amber-400"
-                            : "text-green-700 dark:text-green-400",
-                    )}
-                  >
-                    {a.note}
-                  </span>
-                  <Button size="lg" disabled={a.blocked} onClick={() => onStart(g.id)}>
-                    {dark ? t("hub.start") : t("hub.play")}
-                  </Button>
-                </div>
-              </article>
-            );
-          })}
+                </article>
+              );
+            })}
+          </div>
         </section>
       )}
 

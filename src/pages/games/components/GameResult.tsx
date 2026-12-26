@@ -3,9 +3,12 @@ import { VocabularyItem } from "@/types";
 import { RotateCcw } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { gameVars } from "../meta";
 import { LEARNED_AFTER_GAMES } from "../useGameStats";
 import { GameOutcome, GameStats } from "../types";
 import { formatDuration, phoneticText, shortMeaning } from "../utils";
+import { Confetti } from "./Confetti";
+import { GameArt } from "./GameArt";
 import { SpeakButton } from "./GameShell";
 
 interface GameResultProps {
@@ -85,11 +88,13 @@ export const GameResult = ({
   };
 
   return (
-    <div className="max-w-6xl mx-auto py-8 flex flex-col gap-6">
+    <div style={gameVars(outcome.gameId)} className="max-w-6xl mx-auto py-8 flex flex-col gap-6">
+      {total > 0 && pct >= 80 && <Confetti />}
       <section
         aria-label={t("result.summaryLabel")}
-        className="flashcard-face-surface rounded-xl border p-7 flex flex-wrap items-center gap-7"
+        className="game-tint relative overflow-hidden rounded-3xl border-2 p-7 pt-8 flex flex-wrap items-center gap-7"
       >
+        <div aria-hidden="true" className="game-gradient absolute inset-x-0 top-0 h-2" />
         <svg
           role="img"
           aria-label={t("result.ringLabel", { right, total, pct })}
@@ -98,7 +103,7 @@ export const GameResult = ({
           viewBox="0 0 132 132"
           className="shrink-0"
         >
-          <circle cx="66" cy="66" r={RING_R} fill="none" strokeWidth="14" className="stroke-primary/20" />
+          <circle cx="66" cy="66" r={RING_R} fill="none" strokeWidth="14" stroke="var(--g-from)" opacity="0.3" />
           <circle
             cx="66"
             cy="66"
@@ -106,7 +111,7 @@ export const GameResult = ({
             fill="none"
             strokeWidth="14"
             strokeLinecap="round"
-            className="stroke-primary"
+            stroke="var(--g-to)"
             strokeDasharray={`${(RING_C * pct) / 100} ${RING_C}`}
             transform="rotate(-90 66 66)"
           />
@@ -120,7 +125,12 @@ export const GameResult = ({
 
         <div className="flex-1 basis-80 min-w-0 flex flex-col gap-3.5">
           <div>
-            <div className="text-[13px] text-muted-foreground mb-1">{t(`game.${outcome.gameId}.name`)}</div>
+            <div className="flex items-center gap-2.5 mb-1.5 text-sm font-semibold">
+              <span className="game-gradient w-16 rounded-lg overflow-hidden">
+                <GameArt id={outcome.gameId} className="block w-full" />
+              </span>
+              {t(`game.${outcome.gameId}.name`)}
+            </div>
             <h1 className="text-3xl font-bold">
               {headline}
               {isRecord && prevBest > 0 && ` ${t("result.newRecord")}`}

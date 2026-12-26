@@ -9,6 +9,62 @@
     "listenTo": "Nghe phát âm “{{word}}”"
   },
   "game": {
+    "space": {
+      "name": "Phi thuyền từ vựng",
+      "meta": "3D · 5 hành tinh · 3 mạng",
+      "desc": "Lái phi thuyền né thiên thạch, nhặt ngọc rồi lao qua đúng cổng mang đáp án. Mỗi hành tinh bay nhanh hơn, nhiều thử thách hơn.",
+      "tags": ["Phản xạ", "Nghe", "Ngữ cảnh"],
+      "needs": "Cần ít nhất 4 từ có nghĩa"
+    },
+    "island": {
+      "name": "Đảo phiêu lưu",
+      "meta": "2D · 5 hòn đảo · đánh trùm",
+      "desc": "Cùng cáo nhỏ chạy nhảy, đạp slime, nhặt xu. Trả lời câu hỏi để mở cổng và hạ gục Vua Slime ở cuối mỗi đảo.",
+      "tags": ["Khám phá", "Đủ kiểu câu hỏi"],
+      "needs": "Cần ít nhất 4 từ có nghĩa"
+    },
+    "balloon": {
+      "name": "Bắn bong bóng",
+      "meta": "Vừa · khoảng 3 phút",
+      "desc": "Bốn quả bóng bay lên mang bốn từ. Bấm nổ đúng quả trước khi nó bay mất, càng đúng liên tiếp bóng càng nhanh.",
+      "tags": ["Phản xạ", "Nhớ từ"],
+      "needs": "Cần ít nhất 1 từ có nghĩa"
+    },
+    "memory": {
+      "name": "Lật thẻ nhớ",
+      "meta": "Dễ · khoảng 4 phút",
+      "desc": "Lật một thẻ tiếng Anh và một thẻ tiếng Việt để tìm cặp cùng nghĩa. Lật thẻ nào nghe luôn phát âm thẻ đó.",
+      "tags": ["Trí nhớ", "Nhớ nghĩa"],
+      "needs": "Cần ít nhất 2 từ có nghĩa"
+    },
+    "hangman": {
+      "name": "Bông hoa đoán chữ",
+      "meta": "Vừa · khoảng 5 phút",
+      "desc": "Nhìn nghĩa và đoán từng chữ cái của từ. Mỗi lần đoán sai bông hoa rụng một cánh, giữ hoa tới khi ra từ nhé.",
+      "tags": ["Chính tả", "Mặt chữ"],
+      "needs": "Cần từ 3–18 chữ cái, không có số hay ký hiệu"
+    },
+    "wordsearch": {
+      "name": "Tìm từ ẩn",
+      "meta": "Vừa · khoảng 6 phút",
+      "desc": "Từ tiếng Anh trốn trong bảng chữ cái, bạn chỉ có nghĩa tiếng Việt làm gợi ý. Kéo tay để khoanh từ tìm được.",
+      "tags": ["Mặt chữ", "Nhớ từ"],
+      "needs": "Cần ít nhất 2 từ dài 3–10 chữ cái"
+    },
+    "sentence": {
+      "name": "Xếp câu",
+      "meta": "Khó · khoảng 6 phút",
+      "desc": "Câu ví dụ của bạn bị cắt thành từng mảnh màu. Xếp lại đúng thứ tự rồi nghe đọc cả câu.",
+      "tags": ["Ngữ pháp", "Cách dùng"],
+      "needs": "Cần từ có câu ví dụ dài 3–14 từ"
+    },
+    "truefalse": {
+      "name": "Đúng hay sai",
+      "meta": "Dễ · khoảng 2 phút",
+      "desc": "Một từ, một nghĩa: có khớp nhau không? Quyết định thật nhanh bằng phím ← và →.",
+      "tags": ["Nhớ nghĩa", "Phản xạ"],
+      "needs": "Cần ít nhất 1 từ có nghĩa"
+    },
     "match": {
       "name": "Ghép cặp",
       "meta": "Dễ · khoảng 2 phút",
@@ -66,13 +122,22 @@
     "count": "Số từ",
     "preferWeak": "Ưu tiên từ chưa thuộc & hay sai",
     "summary": "{{count}} từ phù hợp · {{unlearned}} từ chưa thuộc",
+    "skillLabel": "Lọc trò chơi theo kỹ năng",
+    "skill": {
+      "all": "Tất cả trò chơi",
+      "adventure": "Phiêu lưu",
+      "meaning": "Nhớ nghĩa",
+      "spelling": "Nghe & chính tả",
+      "context": "Ngữ cảnh",
+      "speed": "Tốc độ"
+    },
+    "badge": { "space": "Phiêu lưu 3D", "island": "Phiêu lưu 2D" },
     "gamesLabel": "Danh sách trò chơi",
     "allUsable": "Dùng được cả {{count}} từ",
     "someUsable": "{{usable}}/{{total}} từ dùng được",
     "needPool": "Cần ít nhất {{count}} từ có nghĩa trong kho",
     "best": "Kỷ lục: {{count}} điểm",
     "play": "Chơi",
-    "start": "Bắt đầu",
     "emptyTitle": "Chưa có từ nào để chơi",
     "emptyText": "Trò chơi dùng các từ bạn đã lưu (cần có nghĩa). Hãy thêm vài từ hoặc chọn chủ đề khác.",
     "goVocab": "Đến Từ vựng của tôi",
@@ -137,6 +202,107 @@
     "hint": "Xem nghĩa của từ cần điền (−{{points}} điểm)",
     "hintShown": "Từ cần điền có nghĩa: {{meaning}}",
     "wrong": "Chưa đúng, bạn chọn “{{given}}”"
+  },
+  "level": {
+    "pick": "Chọn màn chơi",
+    "stars": "{{count}}/3 sao",
+    "questions": "{{count}} câu hỏi",
+    "locked": "Qua màn trước để mở",
+    "subtitle": "Màn {{level}} · {{name}}",
+    "progress": "Đã vượt {{done}}/{{total}} câu",
+    "won": "Qua màn {{level}}!",
+    "lost": "Hết mạng rồi!",
+    "missed": "Từ cần nhớ thêm",
+    "next": "Màn tiếp theo",
+    "retry": "Chơi lại màn này",
+    "finish": "Xem tổng kết",
+    "pause": "Tạm dừng",
+    "resume": "Chơi tiếp",
+    "paused": "Đang tạm dừng",
+    "mute": "Tắt hiệu ứng âm thanh",
+    "unmute": "Bật hiệu ứng âm thanh"
+  },
+  "ask": {
+    "word": "Từ tiếng Anh nào có nghĩa này?",
+    "meaning": "Nghĩa của từ này là gì?",
+    "listen": "Bạn vừa nghe từ nào?",
+    "fill": "Từ nào hợp với chỗ trống?",
+    "image": "Ảnh này là từ nào?",
+    "replay": "Nghe lại",
+    "right": "Chính xác!",
+    "wrong": "Chưa đúng, từ này sẽ quay lại",
+    "continue": "Tiếp tục · Enter"
+  },
+  "space": {
+    "mapTitle": "Bạn muốn bay tới hành tinh nào?",
+    "help": "Phím ← → (hoặc vuốt màn hình) để đổi làn, phím 1–3 để vào thẳng làn. Né thiên thạch, bay qua cổng có đáp án đúng. Phím P để tạm dừng.",
+    "left": "Sang trái",
+    "right": "Sang phải",
+    "noWebgl": "Trình duyệt này chưa bật đồ hoạ 3D (WebGL) nên không chơi được trò này. Bạn thử trình duyệt khác hoặc chọn Đảo phiêu lưu nhé.",
+    "world": {
+      "neon": "Thành phố Neon",
+      "candy": "Sa mạc Kẹo",
+      "ice": "Hành tinh Băng",
+      "lava": "Thung lũng Lửa",
+      "galaxy": "Rìa Thiên hà"
+    }
+  },
+  "island": {
+    "mapTitle": "Chọn hòn đảo để khám phá",
+    "help": "Phím ← → để chạy, Space hoặc ↑ để nhảy, bấm lần nữa trên không để nhảy đôi. Nhảy lên đầu quái để hạ chúng, tránh gai và hố. Phím P để tạm dừng.",
+    "jump": "Nhảy",
+    "gateAsk": "Trả lời để mở cổng",
+    "bossAsk": "Trả lời đúng để tấn công Vua Slime",
+    "world": {
+      "meadow": "Đồng cỏ xanh",
+      "desert": "Sa mạc hoàng hôn",
+      "snow": "Đảo tuyết",
+      "forest": "Rừng nấm đêm",
+      "volcano": "Núi lửa"
+    }
+  },
+  "memory": {
+    "title": "Tìm các cặp cùng nghĩa",
+    "help": "Lật một thẻ EN và một thẻ VI. Nhớ vị trí để lật ít lần nhất.",
+    "flips": "{{count}} lần lật",
+    "back": { "en": "Thẻ tiếng Anh úp, số {{n}}", "vi": "Thẻ tiếng Việt úp, số {{n}}" }
+  },
+  "truefalse": {
+    "title": "Từ và nghĩa này có khớp nhau không?",
+    "true": "Đúng",
+    "false": "Sai",
+    "keys": "Phím ← là Sai · phím → là Đúng"
+  },
+  "balloon": {
+    "ask": "Bắn quả bóng có từ nghĩa là",
+    "escaped": "Bóng bay mất rồi, từ này sẽ quay lại ở lượt sau",
+    "keys": "Bấm vào bóng hoặc dùng phím 1–4"
+  },
+  "hangman": {
+    "title": "Đoán từ tiếng Anh có nghĩa",
+    "petals": "Bông hoa còn {{count}} cánh",
+    "keyboard": "Bảng chữ cái",
+    "lost": "Hoa rụng hết cánh rồi, đáp án là “{{word}}”",
+    "help": "Bấm chữ cái hoặc gõ bằng bàn phím. Phím hồng là nguyên âm."
+  },
+  "wordsearch": {
+    "title": "Tìm từ tiếng Anh theo nghĩa",
+    "help": "Kéo từ chữ đầu tới chữ cuối, hoặc bấm vào hai đầu của từ. Từ nằm ngang, dọc hoặc chéo.",
+    "board": "Bảng chữ cái",
+    "progress": "Đã tìm {{done}}/{{total}}",
+    "hint": "Gợi ý chữ đầu (−{{points}})",
+    "reveal": "Hiện đáp án",
+    "next": "Bảng tiếp theo",
+    "finish": "Xem kết quả"
+  },
+  "sentence": {
+    "title": "Xếp lại câu có dùng từ này",
+    "answer": "Câu đang xếp",
+    "empty": "Bấm các mảnh bên dưới theo đúng thứ tự",
+    "chips": "Các mảnh câu",
+    "hint": "Gợi ý mảnh tiếp theo (−{{points}})",
+    "almost": "Gần đúng rồi! Các mảnh đỏ đang sai chỗ, bấm để gỡ ra và thử lại một lần nữa.",
+    "wrong": "Câu đúng: {{sentence}}"
   },
   "feedback": {
     "correct": "Chính xác! +{{points}} điểm",

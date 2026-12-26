@@ -1,0 +1,153 @@
+/* Màu riêng của từng trò chơi: component gắn --g-from / --g-to / --g-strong (xem gameVars trong meta.ts),
+   các class dưới đây chỉ việc dùng lại 3 biến đó. */
+@layer components {
+  .game-gradient {
+    background-image: linear-gradient(135deg in oklab, var(--g-from), var(--g-to));
+  }
+
+  /* Khung câu hỏi có chữ trắng: chỉ dùng 2 tông đậm để luôn dễ đọc */
+  .game-panel {
+    color: #fff;
+    background-image:
+      radial-gradient(90% 120% at 12% 0%, rgb(255 255 255 / 0.14), transparent 60%),
+      linear-gradient(
+        140deg in oklab,
+        var(--g-strong),
+        color-mix(in oklab, var(--g-strong) 72%, black)
+      );
+  }
+
+  .game-wash {
+    background-image: radial-gradient(
+      70% 26rem at 50% 0%,
+      color-mix(in oklab, var(--g-from) 24%, transparent),
+      transparent
+    );
+  }
+
+  .game-tint {
+    background-color: color-mix(in oklab, var(--g-from) 13%, var(--card));
+    border-color: color-mix(in oklab, var(--g-from) 45%, transparent);
+  }
+
+  .game-card {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .game-card:hover {
+    box-shadow: 0 16px 32px -18px var(--g-to);
+  }
+
+  /* --- Bắn bong bóng: cả làn cao bằng khung trời nên % ở đây là % chiều cao khung --- */
+  .balloon-lane {
+    animation: balloon-rise var(--rise, 12s) linear both;
+  }
+  .balloon-lane[data-paused="true"] {
+    animation-play-state: paused;
+  }
+
+  .confetti-piece {
+    animation: confetti-fall var(--fall, 2.6s) cubic-bezier(0.3, 0.4, 0.6, 1) var(--delay, 0s) both;
+  }
+
+  .game-pop {
+    animation: game-pop 0.35s ease-out;
+  }
+  .game-shake {
+    animation: game-shake 0.4s ease-in-out;
+  }
+  .game-flip {
+    animation: game-flip 0.28s ease-out;
+  }
+}
+
+/* --g-strong đủ đậm để đặt chữ trắng lên trên. Lặp tên class để thắng màu mặc định của Button. */
+@layer utilities {
+  .game-solid.game-solid {
+    background-color: var(--g-strong);
+    color: #fff;
+  }
+  button.game-solid.game-solid:hover {
+    background-color: color-mix(in oklab, var(--g-strong) 86%, black);
+  }
+}
+
+@keyframes balloon-rise {
+  from {
+    transform: translateY(78%);
+  }
+  to {
+    transform: translateY(-46%);
+  }
+}
+
+@keyframes confetti-fall {
+  from {
+    transform: translate3d(0, -10vh, 0) rotate(0);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(var(--drift, 0), 90vh, 0) rotate(var(--spin, 540deg));
+    opacity: 0;
+  }
+}
+
+@keyframes game-pop {
+  0% {
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes game-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes game-flip {
+  from {
+    transform: perspective(600px) rotateY(90deg);
+  }
+  to {
+    transform: perspective(600px) rotateY(0);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .game-card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* Giảm chuyển động: bóng đứng yên so le (không trôi nên cũng không tính giờ), bỏ pháo giấy */
+@media (prefers-reduced-motion: reduce) {
+  .balloon-lane {
+    animation: none;
+    transform: translateY(var(--rest, 15%));
+  }
+  .confetti-piece {
+    display: none;
+  }
+  .game-pop,
+  .game-shake,
+  .game-flip {
+    animation: none;
+  }
+}

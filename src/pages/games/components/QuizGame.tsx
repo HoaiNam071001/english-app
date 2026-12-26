@@ -4,7 +4,7 @@ import { VocabularyItem } from "@/types";
 import { Heart } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ANSWER_STATE } from "../meta";
+import { ANSWER_STATE, pop } from "../meta";
 import { GameAnswer, GameProps } from "../types";
 import { speakWord } from "../speech";
 import {
@@ -254,7 +254,7 @@ export const QuizGame = ({
 
       <section
         aria-label={t("shell.questionLabel")}
-        className="flashcard-face-surface rounded-xl border px-6 py-7 flex flex-col items-center gap-2.5 text-center"
+        className="game-tint rounded-3xl border-2 px-6 py-7 flex flex-col items-center gap-2.5 text-center"
       >
         {question.mode === "img" && w.imageUrl && (
           <img
@@ -293,17 +293,17 @@ export const QuizGame = ({
               disabled={!!picked}
               onClick={() => answer(o.id)}
               className={cn(
-                "flex items-center gap-3.5 min-h-16 px-4 py-3 rounded-xl border-[1.5px] text-left text-base font-medium cursor-pointer disabled:cursor-default transition-colors motion-reduce:transition-none",
+                "flex items-center gap-3.5 min-h-16 px-4 py-3 rounded-xl border-2 text-left text-base font-medium cursor-pointer disabled:cursor-default transition-colors motion-reduce:transition-none",
                 isRight
                   ? ANSWER_STATE.correct
                   : isWrong
                     ? ANSWER_STATE.wrong
                     : picked
                       ? ANSWER_STATE.muted
-                      : ANSWER_STATE.idle,
+                      : cn(pop(i).tile, pop(i).hover),
               )}
             >
-              <KeyHint tone={isRight ? "correct" : isWrong ? "wrong" : undefined}>
+              <KeyHint tone={isRight ? "correct" : isWrong ? "wrong" : undefined} index={i}>
                 {i + 1}
               </KeyHint>
               <span className="flex-1 break-words">{o.label}</span>
